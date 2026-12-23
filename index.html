@@ -1,312 +1,547 @@
 <!DOCTYPE html>
-<html lang="zh">
-
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>XuanyiWangPortfolio</title>
-    <link rel="icon" type="image/png" href="cover.png">
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="projectDetailStyles.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        .gallery {
-            /* ... existing styles ... */
-            transform-style: preserve-3d; /* 确保3D效果 */
-            backface-visibility: hidden; /* 隐藏背面以减少闪烁 */
-            will-change: transform, opacity; /* 提示浏览器优化 */
-        }
-    </style>
+<meta charset="utf-8">
+<title>Xuanyi Wang</title>
+<meta name="claude:search" content="Portfolio website of Xuanyi Wang, a designer and creative developer working in games, VR, animation, comics and fashion. The first screen is a fogged window: wipe it with the pointer to reveal the artwork behind. Below are five case studies where cut-out characters stand on flat colour, a folding index of 27 projects by type, a resume and contact details.">
+<link rel="icon" type="image/png" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:"Shantell Sans";font-weight:800;font-display:swap;src:url(font/shantell-sans-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:"Londrina Solid";font-weight:900;font-display:swap;src:url(font/londrina-solid-latin-900-normal.woff2) format("woff2")}
+@font-face{font-family:Figtree;font-weight:300 900;font-display:swap;src:url(font/figtree-latin-wght-normal.woff2) format("woff2")}
+:root{color-scheme:light dark;--blue:#2b22d6;--bg:light-dark(#fff,#0f0b45);--ink:light-dark(#17124f,#eceaff);--soft:light-dark(#5a5688,#b3aee6);--line:light-dark(#d6d4ea,#38328a);--act:light-dark(#2b22d6,#ffa84a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,"PingFang SC","Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,dl,dd,ul,figure{margin:0;padding:0}
+h1,h2{font-family:"Londrina Solid",Impact,sans-serif;font-weight:900;letter-spacing:0}
+h2{font-size:clamp(42px,6vw,78px);line-height:.95;text-wrap:balance}
+h3{font-size:22px;line-height:1.2;font-weight:700}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #ff9330;outline-offset:3px}
+.wrap{padding-inline:max(5vw,20px)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
 </head>
-
 <body>
-    <!-- 鼠标轨迹容器 -->
-    <div id="cursor-trail"></div>
-    <nav class="top-navbar" style="display: none;">
-        <div class="navbar-left" id="home-link" style="cursor:pointer;">Xuanyi Wang</div>
-        <div class="navbar-right">
-            <a href="#about" class="nav-link" data-page="about">About</a>
-            <a href="Xuanyi_Wang_Resume.png" class="nav-link" id="resume-download">Resume</a>
-            <a href="#projects" class="nav-link" id="projects-link">Projects</a>
-        </div>
-    </nav>
-    
-    <!-- 单轨叙事导航栏 -->
-    <nav class="single-track-nav" id="single-track-nav">
-        <div class="nav-left">
-            <a href="#projects" class="nav-link-single" data-section="projects">PROJECTS</a>
-            <a href="#resume" class="nav-link-single" data-section="resume">RESUME</a>
-            <a href="#archives" class="nav-link-single" data-section="archives">ARCHIVES</a>
-        </div>
-        <div class="nav-center">
-            <a href="#home" class="nav-name" id="nav-home-link">Xuanyi Wang</a>
-        </div>
-        <div class="nav-right">
-            <!-- 右侧留空，保持平衡 -->
-        </div>
-    </nav>
-    
-    <div id="main-content">
-        <!-- 项目网格视图 -->
-        <div id="projects-grid-view" class="projects-grid-container" style="display: none;">
-            <div class="projects-grid" id="projects-grid">
-                <!-- 项目卡片将在这里动态生成 -->
-            </div>
-        </div>
-        
-        <!-- 归档项目视图 -->
-        <div id="archives-grid-view" class="projects-grid-container" style="display: none;">
-            <div class="projects-grid" id="archives-grid">
-                <!-- 归档项目卡片将在这里动态生成 -->
-            </div>
-        </div>
-        
-        <!-- 单轨叙事主页 -->
-        <div id="home-page" class="single-track-container" style="display: block !important; visibility: visible !important; opacity: 1 !important; position: fixed !important; top: 0 !important; left: 0 !important; width: 100vw !important; height: 100vh !important; background: #fff !important; z-index: 10000 !important; padding-top: 80px !important; box-sizing: border-box !important;">
-            <!-- 第一屏：介绍页 -->
-            <section class="story-screen intro-screen" id="intro-screen" style="display: flex !important; visibility: visible !important; opacity: 1 !important; width: 100vw !important; height: 100vh !important; position: relative !important; background: #fff !important;">
-                <div class="intro-content" id="intro-content" style="display: block !important; visibility: visible !important; opacity: 1 !important; position: relative !important; z-index: 100 !important;">
-                    <div class="intro-text-wrapper" id="intro-text-wrapper">
-                        <div class="intro-text-clear">
-                            <h1 class="intro-title" style="display: block !important; visibility: visible !important; opacity: 1 !important; color: #000 !important; font-size: 120px !important;">Xuanyi Wang</h1>
-                            <p class="intro-description" style="display: block !important; visibility: visible !important; opacity: 1 !important; color: #333 !important; font-size: 20px !important;">
-                                Hi everyone, I'm Xuanyi Wang. I'm a designer and creative developer, but I'm more like a questioner of the system.<br><br>
-                                I'm obsessed with challenging and reshaping our routines of interacting with the digital world. My tools are game engines (Unity), WebGL, and VR, but my true mediums are narrative and experience. I'm dedicated to reshaping the 'power of narrative,' designing new languages ​​that allow unspoken selves to be heard and understood.<br><br>
-                                When I'm not immersed in code or the virtual world, you might find me bouldering at the gym or tattooing other people (yes, I'm also a part-time tattoo artist!!).
-                            </p>
-                            <!-- All Projects 按钮 -->
-                            <button id="intro-all-projects-btn" class="intro-all-projects-btn">
-                                <span class="btn-label">VIEW ALL PROJECTS</span>
-                                <span class="btn-pill"></span>
-                            </button>
-                        </div>
-                        <div class="intro-text-blur" id="intro-text-blur">
-                            <h1 class="intro-title" style="display: block !important; visibility: visible !important; opacity: 1 !important; color: #000 !important; font-size: 120px !important;">Xuanyi Wang</h1>
-                            <p class="intro-description" style="display: block !important; visibility: visible !important; opacity: 1 !important; color: #333 !important; font-size: 20px !important;">
-                                Hi everyone, I'm Xuanyi Wang. I'm a designer and creative developer, but I'm more like a questioner of the system.<br><br>
-                                I'm obsessed with challenging and reshaping our routines of interacting with the digital world. My tools are game engines (Unity), WebGL, and VR, but my true mediums are narrative and experience. I'm dedicated to reshaping the 'power of narrative,' designing new languages ​​that allow unspoken selves to be heard and understood.<br><br>
-                                When I'm not immersed in code or the virtual world, you might find me bouldering at the gym or tattooing other people (yes, I'm also a part-time tattoo artist!!).
-                            </p>
-                        </div>
-                    </div>
-                </div>
-                <!-- 背景3D卡片容器 -->
-                <div class="floating-cards-bg" id="floating-cards-bg"></div>
-            </section>
-            
-            <!-- 项目展示屏（动态生成） -->
-            <div id="project-screens-container"></div>
-        </div>
 
-        <!-- 项目详情页面 -->
-        <div id="project-page" class="project-detail-page" style="display: none;">
-            <!-- 顶部导航栏 -->
-            <nav class="project-detail-nav">
-                <div class="project-nav-left">
-                    <a href="#projects" class="project-nav-link" id="project-detail-projects-link">PROJECTS</a>
-                    <a href="#resume" class="project-nav-link" id="project-detail-resume-link">RESUME</a>
-                    <a href="#archives" class="project-nav-link" id="project-detail-archives-link">ARCHIVES</a>
-                </div>
-                <div class="project-nav-center">
-                    <a href="#home" class="project-nav-name" id="project-detail-home-link">Xuanyi Wang</a>
-                </div>
-                <div class="project-nav-right">
-                    <!-- 右侧留空 -->
-                </div>
-            </nav>
-            
-            <!-- 左侧导航栏（仅ARCHIVES项目显示） -->
-            <div class="project-detail-sidebar" id="project-detail-sidebar" style="display: none;">
-                <!-- 分类导航将在这里动态生成 -->
-            </div>
-            
-            <!-- 主内容区域 -->
-            <div class="project-detail-content">
-                <!-- 项目标题 -->
-                <div class="project-detail-title-section">
-                    <h1 id="project-title-full" class="project-detail-title"></h1>
-                </div>
-                
-                <!-- 项目描述 -->
-                <div class="project-detail-description-section">
-                    <div id="project-description-section" class="project-detail-description"></div>
-                </div>
-                
-                <!-- 项目详情信息 -->
-                <div class="project-detail-meta-section" id="project-meta-section">
-                    <div class="project-meta-grid">
-                        <div class="meta-item" id="project-tech-meta">
-                            <span class="meta-label">Tech Stack</span>
-                            <span id="project-tech-full" class="meta-value"></span>
-                        </div>
-                        <div class="meta-item" id="project-date-meta">
-                            <span class="meta-label">Date</span>
-                            <span id="project-date-full" class="meta-value"></span>
-                        </div>
-                        <div class="meta-item" id="project-category-meta" style="display: none;">
-                            <span class="meta-label">Category</span>
-                            <span id="project-category-full" class="meta-value"></span>
-                        </div>
-                        <div class="meta-item" id="project-tags-meta" style="display: none;">
-                            <span class="meta-label">Tags</span>
-                            <span id="project-tags-full" class="meta-value"></span>
-                        </div>
-                        <div class="project-details-list" id="project-details-list-full"></div>
-                    </div>
-                </div>
+<div id="home">
+<style>
+.hero{position:relative;height:100svh;min-height:560px;max-height:1100px;overflow:hidden;background:#2b22d6;color:#17124f}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.hero nav,.sill{position:absolute;inset-inline:0;display:flex;justify-content:space-between;pointer-events:none}
+.hero nav{top:0;padding-block:18px;align-items:center;font-weight:600}
+.hero a,.hero button{pointer-events:auto}
+.hero nav a{text-decoration:none;padding:10px 0;margin-left:28px}.hero nav>a{margin:0}
+.hero nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.sill{bottom:0;padding-block:0 30px;align-items:end;gap:32px}
+.sill p{font-size:clamp(18px,1.7vw,24px);line-height:1.38;max-width:33ch;font-weight:600;text-wrap:pretty}
+.hero nav,.sill{color:#fff}.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(23,18,79,.7),rgba(23,18,79,.52) 8%,rgba(23,18,79,0) 19%,rgba(23,18,79,0) 68%,rgba(23,18,79,.62) 83%,rgba(23,18,79,.78))}.hero nav,.sill{z-index:1}
+.pane{display:flex;gap:10px;align-items:center;flex:none;font-weight:600}
+.pane a{text-underline-offset:5px;padding:10px 6px}
+.pane button{border:0;background:#fff;color:#17124f;border-radius:99px;min-height:44px;padding:0 20px;font-weight:600;white-space:nowrap;flex:none}
+.pane button:hover{background:#d9dcff}
+@media(max-width:760px){.sill{flex-direction:column;align-items:start;gap:12px;padding-bottom:22px}.hero nav>a{display:none}.hero nav span{display:flex;justify-content:space-between;width:100%}.hero nav span a{margin:0}.pane{width:100%;justify-content:space-between}}
+</style>
+<header class="hero">
+  <img id="behind" src="img/sleeping.webp" alt="">
+  <canvas id="fog" aria-hidden="true"></canvas>
+  <h1 class="sr">Xuanyi Wang</h1>
+  <nav class="wrap"><a href="#top">Xuanyi Wang</a><span><a href="#work">Work</a><a href="#all">Index</a><a href="#about">About</a><a href="#contact">Contact</a></span></nav>
+  <div class="sill wrap">
+    <p>Designer and creative developer. My tools are Unity, WebGL and VR. My true mediums are narrative and experience.</p>
+    <div class="pane"><a id="which" href="#sleeping-beauty">Behind the glass: Sleeping Beauty</a><button id="next" type="button">Fog it up again</button></div>
+  </div>
+</header>
 
-                <!-- 项目外链按钮（视频 / Demo / 文档） -->
-                <div id="project-link-full" class="project-link"></div>
-                
-                <!-- 视频区域 -->
-                <div id="project-video-slot-full" class="project-detail-video"></div>
-                
-                <!-- 图片画廊 -->
-                <div class="project-detail-gallery" id="project-gallery-section"></div>
-                <div id="setting-gallery-container-full" class="project-detail-gallery"></div>
-                
-                <!-- You may also like 部分 -->
-                <div class="you-may-also-like-section">
-                    <h2 class="you-may-also-like-title">You may also like</h2>
-                    <div class="you-may-also-like-container">
-                        <button class="you-may-also-like-nav-btn prev-btn" id="you-may-also-like-prev">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M15 18l-6-6 6-6"/>
-                            </svg>
-                        </button>
-                        <div class="you-may-also-like-carousel" id="you-may-also-like-carousel">
-                            <!-- 相关项目将在这里动态生成 -->
-                        </div>
-                        <button class="you-may-also-like-nav-btn next-btn" id="you-may-also-like-next">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M9 18l6-6-6-6"/>
-                            </svg>
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
+<main>
+<style>
+.feat{display:block;position:relative;height:min(100svh,900px);min-height:560px;background:var(--g);color:var(--t);text-decoration:none;overflow:hidden}
+.feat div{position:relative;z-index:1;width:min(40%,560px);height:100%;padding:clamp(28px,5vw,76px) 0 clamp(28px,4vw,56px) max(5vw,20px);display:flex;flex-direction:column;gap:18px}
+.feat h2{font-size:clamp(56px,8.4vw,134px);line-height:.92}
+.feat p{font-size:clamp(18px,1.55vw,22px);line-height:1.4;max-width:var(--pw,32ch);font-weight:500}
+.feat small{font-size:15px;line-height:1.5;margin-top:auto;max-width:36ch}
+.feat b{font-weight:700;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+.feat img{position:absolute;right:var(--r,4vw);bottom:var(--b,0px);width:auto;height:auto;max-height:var(--h,94%);max-width:var(--w,58%);transform-origin:50% 100%;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.feat:hover img{transform:scale(1.035)}
+.pic.feat img{right:0;height:100%;max-height:none}.pic.feat:hover img{transform:none}
+@media(min-width:761px){.lead.feat div{margin-left:auto;width:max(calc(100% - 116svh),36%);padding:clamp(28px,5vw,76px) max(4vw,20px) clamp(28px,4vw,56px) clamp(24px,3vw,48px)}.lead.feat img{left:0;right:auto;top:0;bottom:0;height:100%;max-height:none;max-width:none;width:max(64%,0px);object-fit:cover;object-position:100% 50%}.lead.feat div{width:36%}.lead.feat h2{font-size:clamp(50px,7.4vw,118px)}.lead.feat:hover img{transform:none}}
+.film{position:absolute;right:4vw;top:50%;transform:translateY(-50%);width:53%;margin:0;box-shadow:0 0 0 8px #3a1a7c}.film video{display:block;width:100%;height:auto}.film .snd,.app .snd{background:var(--t);color:var(--g)}.film .snd{top:auto;bottom:-68px;right:0}.app .snd{right:auto;left:0;top:auto;bottom:22px}
+.pano{position:absolute;margin:0;right:0;top:0;bottom:0;width:62%}.pano canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y}.pano canvas:active{cursor:grabbing}.pano img{position:static!important;width:100%;height:100%;object-fit:cover}
+.pano figcaption{position:absolute;right:20px;bottom:20px;background:#14060f;color:#ff8fce;border-radius:99px;padding:9px 18px;font-weight:600;pointer-events:none;transition:opacity .3s}.pano.used figcaption{opacity:0}
+.game{display:flex;flex-direction:column;background:#08060f;color:#fff}.gs{display:block;position:relative;flex:1;min-height:0;overflow:hidden}.game .gv{object-fit:contain;object-position:50% 50%;cursor:pointer}
+.game .big{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap;border:0;border-radius:99px;background:#b9f04a;color:#17102e;font:900 clamp(26px,3vw,42px)/1 "Londrina Solid",Impact,sans-serif;padding:20px 36px 22px}.game:not(.on) .big{top:auto;bottom:7%;transform:translateX(-50%)}.game .big:hover{background:#d3ff74}
+.game .pano{position:absolute!important;inset:0;width:100%!important;height:auto;margin:0!important;aspect-ratio:auto!important}.game .pano canvas{-webkit-mask-image:none!important;mask-image:none!important}
+.pick{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr}.pick strong{position:absolute;top:5%;left:0;right:0;text-align:center;pointer-events:none;font:900 clamp(26px,3.6vw,54px)/1 "Londrina Solid",Impact,sans-serif;z-index:1}
+.pick strong span{background:#17102e;padding:.12em .5em .18em;border-radius:99px}
+.pick button{border:0;background:rgba(8,6,15,.12);display:grid;place-items:center;transition:background .2s}.pick button span{background:#b9f04a;color:#17102e;border-radius:99px;padding:13px 24px;font-weight:700;font-size:clamp(16px,1.6vw,22px);transition:transform .2s}
+.pick:has(button:hover) button:not(:hover),.pick:has(button:focus-visible) button:not(:focus-visible){background:rgba(8,6,15,.66)}.pick button:hover span{transform:scale(1.1)}.pick button:focus-visible{outline-offset:-6px}
+.end{position:absolute;inset:0;background:rgba(8,6,15,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px;text-align:center;font-size:18px}.end strong{font:900 clamp(38px,6vw,84px)/1 "Londrina Solid",Impact,sans-serif;color:#b9f04a}
+.end span{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.end button,.end i{border:0;border-radius:99px;min-height:46px;padding:0 20px;font-weight:600;font-style:normal;background:#33295a;color:#fff;display:inline-flex;align-items:center}.end i{background:none;box-shadow:inset 0 0 0 2px #4a4170;color:#b3aad6}.end button:hover{background:#4a3d80}.end .hot{background:#b9f04a;color:#17102e}.end .hot:hover{background:#d3ff74}.end [aria-current]{box-shadow:inset 0 0 0 2px #b9f04a}
+.gbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px max(5vw,20px);background:#08060f}.gbar button{border:0;background:#2a2148;color:#fff;border-radius:99px;min-height:44px;padding:0 18px;font-weight:600}.gbar button:hover{background:#40346b}.gbar button:disabled{opacity:.4;cursor:default}.gbar progress{flex:1 1 80px;height:6px;accent-color:#b9f04a}
+.game:fullscreen{width:100%;height:100%}
+.tall{background:#000;color:#f6dccb;display:flex;flex-direction:row-reverse;align-items:center;justify-content:center;gap:clamp(28px,6vw,110px);padding-block:clamp(28px,4vw,56px)}.tall video{display:block;height:min(88svh,900px);width:auto;max-width:100%;aspect-ratio:9/16;flex:none}.tall p{font-size:20px;max-width:28ch;margin-top:16px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px}.duo video{display:block;width:100%;height:auto}
+@media(max-width:760px){.tall{flex-direction:column-reverse;align-items:flex-start}.tall video{width:100%;height:auto}.duo{grid-template-columns:1fr}}
+.cine{background:#0c0610;color:#fff}.cine .pano{position:relative;width:100%;height:min(82svh,56vw);min-height:340px}.cine .pano canvas{-webkit-mask-image:none!important;mask-image:none!important}
+.cine .big{white-space:nowrap;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:0;border-radius:99px;background:#ff5cb8;color:#14060f;font:900 clamp(26px,3vw,40px)/1 "Londrina Solid",Impact,sans-serif;padding:20px 36px 22px}.cine .big:hover{background:#ff8fce}
+.cine figcaption{left:20px;right:auto}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:14px max(5vw,20px)}.ctl button{border:0;background:#33203a;color:#fff;border-radius:99px;min-height:44px;padding:0 18px;font-weight:600}.ctl button:hover{background:#4d3057}.ctl input{flex:1 1 180px;accent-color:#ff5cb8;height:44px}.ctl output{font-variant-numeric:tabular-nums}
+.cine:fullscreen{display:flex;flex-direction:column}.cine:fullscreen .pano{flex:1;height:auto}
+.go1{font-weight:700;text-decoration-thickness:2px;text-underline-offset:6px;align-self:flex-start;padding:6px 0}
+.panos.feat div{width:36%}.panos.top>div{width:32%}.panos h1,.panos.feat h2{font-size:clamp(50px,6.6vw,108px)}
+.stages.feat,.stages.top{display:flex;flex-direction:column;padding:0;height:min(100svh,900px);min-height:560px}
+.show{position:relative;margin:0;order:-1;flex:1;min-height:0;width:100%}.show video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+.snd{position:absolute;right:20px;top:20px;border:0;border-radius:99px;min-height:48px;padding:0 22px;font-weight:700;background:var(--t);color:var(--g)}.snd:hover{filter:brightness(1.12)}
+.stages .go1{grid-column:3;grid-row:1/3;align-self:center}
+.stages.feat div,.stages.top>div{width:100%;height:auto;margin:0;flex:none;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 40px;align-items:center;padding:20px max(5vw,20px) 24px}
+.stages.feat h2,.stages.top h1{font-size:clamp(40px,4.4vw,66px);grid-row:span 2;margin:0}.stages.feat p,.stages.top p{max-width:46ch;margin:0;font-size:19px}.stages small{margin:0!important;grid-column:2}.stages b{grid-column:3;grid-row:1/3;padding:0}
+.stages.top nav{order:-2;margin:0;padding:6px max(5vw,20px)}
+.app{position:absolute;margin:0;right:6vw;top:0;bottom:0;display:flex;align-items:center;gap:3.2vw}.app video{display:block;height:86%;width:auto;aspect-ratio:592/1280;object-fit:cover;border:9px solid #0c0f0d;border-radius:42px;background:#0c0f0d}
+.app span{display:grid;grid-template-columns:repeat(2,clamp(84px,9.5vw,150px));gap:16px}.app span img{position:static;width:100%;max-width:none;max-height:none}.app span img:nth-child(3n+1){transform:rotate(-4deg)}.app span img:nth-child(3n+2){transform:rotate(3deg) translateY(10px)}.feat:hover .app img:nth-child(3n+1){transform:rotate(-7deg)}.feat:hover .app img:nth-child(3n+2){transform:rotate(6deg) translateY(4px)}.feat:hover .app img:nth-child(3n){transform:rotate(-3deg)}
+.phones.top>div{width:34%}
+.film+img{z-index:1}.top:has(.film)>div{width:27%}.top:has(.film) h1{font-size:clamp(54px,7vw,112px)}
+@media(min-width:761px){.pano canvas{-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%);mask-image:linear-gradient(90deg,transparent,#000 14%)}}
+@media(max-width:760px){.pano{position:relative;width:100%;aspect-ratio:1;margin-top:14px}.top .pano{width:100vw;margin:22px calc(50% - 50vw) calc(-1*clamp(28px,4vw,56px))}.panos.feat div,.panos.top>div,.phones.top>div{width:100%}.stages.feat,.stages.top{height:auto;min-height:0}.show{flex:none;height:auto;aspect-ratio:16/9}.show.game{aspect-ratio:auto}.gs{flex:none;aspect-ratio:16/9}.game.on .gs:has(.pano:not([hidden])){aspect-ratio:1}.game .gs.ended{aspect-ratio:auto!important;min-height:400px}.pick button span{padding:10px 14px}.game .big{padding:12px 22px 14px;font-size:22px}.game:not(.on) .big{bottom:4%}.end{font-size:16px;gap:12px}.gbar{padding:10px 14px;gap:8px}.gbar button{padding:0 14px}.gbar progress{order:-1;flex:1 1 100%}.game:fullscreen .gs{flex:1;aspect-ratio:auto}
+.snd{right:10px;top:10px;min-height:44px;padding:0 16px}.top .cine .pano,.cine .pano{aspect-ratio:auto;height:105vw;margin:0}.stages.feat div,.stages.top>div{display:flex;flex-direction:column;align-items:flex-start;padding:24px 20px 32px;gap:12px}.stages.top nav{margin:0}.app{position:static;padding:18px 20px 34px;gap:18px;justify-content:center}.top .app{padding:26px 0 0}.app video{width:52%;height:auto;border-width:6px;border-radius:28px}.app span{grid-template-columns:repeat(2,minmax(0,1fr));flex:1;gap:9px}
+.film{position:static;transform:none;width:calc(100% - 40px);margin:14px 20px 0;box-shadow:0 0 0 5px #3a1a7c}.feat .film+img{max-height:34svh;margin-top:-40px}.top:has(.film)>div{width:100%}.top .film{width:100%;margin:22px 0 0}.top:has(.film){padding-bottom:84px}.film .snd{bottom:-58px;right:auto;left:0}.film{position:relative!important;right:auto;top:auto}.app{position:relative!important;right:auto;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;width:100%}.app video{width:100%!important}.app .snd{position:static;grid-column:2;justify-self:center}.feat .film+img{margin-top:14px!important;max-height:28svh!important}.top .film+img{display:none}}
+@media(min-width:900px) and (min-height:640px){.feat{position:sticky;top:0;height:100svh;max-height:none}}
+@media(max-width:760px){.feat{height:auto;min-height:0;display:flex;flex-direction:column}.feat div{width:100%;height:auto;padding:34px 20px 10px;gap:14px}.feat small{margin:0}.feat img{position:static;align-self:var(--a,flex-end);max-width:92%;max-height:54svh;margin:10px var(--mr,0) var(--mb,0)}}
+</style>
+<section id="work" aria-label="Selected work"></section>
 
-        <!-- 保留原有的弹窗（用于向后兼容，但默认隐藏） -->
-        <div id="project-details" class="project-details" style="display: none;">
-            <div class="project-content">
-                <button id="close-details" class="close-btn">&times;</button>
-                <div class="project-header">
-                    <h2 id="project-title"></h2>
-                    <div class="project-meta">
-                        <span id="project-category"></span>
-                        <span id="project-tags"></span>
-                    </div>
-                </div>
-                <div class="project-body" style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: flex-start;">
-                    <div class="project-image-container" style="width:100%;max-width:600px;margin:auto;">
-                        <img id="project-image" src="" alt="">
-                    </div>
-                    <div class="project-info" style="width:100%;max-width:900px;margin:auto;">
-                        <p id="project-description"></p>
-                        <div class="project-details-list">
-                            <div class="detail-item">
-                                <h4>Tech Stack</h4>
-                                <p id="project-tech"></p>
-                            </div>
-                            <div class="detail-item">
-                                <h4>Date</h4>
-                                <p id="project-date"></p>
-                            </div>
-                        </div>
-                        <div id="project-link" class="project-link"></div>
-                    </div>
-                    <div id="project-video-slot" style="grid-column: 1 / span 2; margin-top:24px;"></div>
-                </div>
-                <div class="project-gallery"></div>
-                <div class="project-features"></div>
-                <div class="team-info"></div>
-            </div>
-        </div>
-    </div>
-    <!-- SPA页面内容模板 -->
-    <template id="about-page">
-      <div class="about-hero">
-        <div class="about-left">
-          <div class="about-hello">
-            <span class="about-hello-title">Hello!</span>
-            <svg class="about-hello-wave" width="100" height="18" viewBox="0 0 100 18"><path d="M0 10 Q 10 0, 20 10 T 40 10 T 60 10 T 80 10 T 100 10" stroke="#002fff" stroke-width="2.5" fill="none"/></svg>
-          </div>
-          <div class="about-desc">
-            <span style="color:#002fff;font-weight:600;">I'm Xuanyi Wang</span>, a designer and creative developer working across <b>animation</b>, <b>web</b>, and <b>immersive tech</b>.<br><br>
-            My recent work explores <b>interactive storytelling</b> through Unity, WebGL, and VR (Vision Pro / PC).<br><br>
-            I'm especially interested in the <i>aesthetics of interfaces</i>, <i>real-time rendering</i>, and <i>playful mechanics</i>.<br><br>
-            Currently building experimental games and browser-based experiences—<span style="color:#002fff;font-weight:600;">one line of code at a time</span>.
-          </div>
-          <div class="about-decor">
-            <span class="about-star">★</span>
-            <span class="about-dot"></span>
-            <span class="about-arrow">➔</span>
-          </div>
-        </div>
-        <div class="about-right">
-          <div class="about-card">
-            <img class="about-avatar" src="0707.png" alt="avatar">
-            <div class="about-card-info">
-              <div class="about-card-name">Xuanyi Wang</div>
-              <div class="about-card-meta">Designer / Developer</div>
-              <div class="about-card-contact">
-                <div><span class="about-card-icon">📧</span> wangx078@newschool.edu</div>
-                <div><span class="about-card-icon">📞</span> 4197700613</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </template>
-    <template id="contact-page">
-      <div class="page-content"><h2>Contact</h2><p>This is the Contact page.</p></div>
-    </template>
-    <template id="instagram-page">
-      <div class="page-content"><h2>Instagram</h2><p>This is the Instagram page.</p></div>
-    </template>
-    <script type="module" src="cardModule.js"></script>
-    <script type="module" src="router.js"></script>
-    <script type="module" src="script.js"></script>
-    <script src="cursorTrail.js"></script>
-    <script>
-      // SPA导航逻辑
-      const mainContent = document.getElementById('main-content');
-      const navLinks = document.querySelectorAll('.nav-link');
-      const homeLink = document.getElementById('home-link');
-      const templates = {
-        about: document.getElementById('about-page').innerHTML,
-        contact: document.getElementById('contact-page').innerHTML,
-        instagram: document.getElementById('instagram-page').innerHTML
-      };
-      navLinks.forEach(link => {
-        link.addEventListener('click', function(e) {
-          e.preventDefault();
-          const page = link.dataset.page;
-          if (templates[page]) {
-            mainContent.innerHTML = templates[page];
-          }
-        });
-      });
-      homeLink.addEventListener('click', function() {
-        if (window.showHomePage) {
-          window.showHomePage();
-        } else {
-        window.location.reload(); // 回到作品集主页面
-        }
-      });
-    </script>
-    <script>
-      function animateGallery() {
-        // ... existing code ...
-        requestAnimationFrame(animateGallery); // 使用requestAnimationFrame
-      }
-      animateGallery();
-    </script>
-    <!-- Code injected by live-server -->
+<style>
+#all{position:relative;background:var(--bg);padding-block:clamp(56px,8vw,112px)}
+#all>p{color:var(--soft);margin:12px 0 30px}
+#idx details{border-top:2px solid var(--ink)}#idx details:last-child{border-bottom:2px solid var(--ink)}
+#idx summary{display:flex;align-items:flex-end;gap:16px;height:clamp(76px,9vw,118px);cursor:pointer;list-style:none;overflow:hidden}
+#idx summary::-webkit-details-marker{display:none}
+#idx summary h3{font:900 clamp(32px,4.6vw,62px)/1 "Londrina Solid",Impact,sans-serif;padding-bottom:clamp(16px,2vw,24px)}
+#idx summary>span{padding-bottom:clamp(19px,2.6vw,32px);color:var(--soft);font-weight:600}
+#idx summary i{display:flex;align-items:flex-end;gap:14px;margin-left:auto;height:100%;padding-right:6px}
+#idx summary img{height:82%;width:auto;max-width:130px;object-fit:contain;object-position:50% 100%;transform:translateY(16%);transition:transform .35s cubic-bezier(.2,.9,.2,1.2)}
+#idx summary .ph{width:clamp(58px,7vw,96px);object-fit:cover;object-position:50% 25%}
+#idx summary:hover img,#idx [open] summary img{transform:none}
+#idx summary::after{content:"";flex:none;width:18px;height:18px;margin-bottom:clamp(20px,2.8vw,34px);background:linear-gradient(var(--ink),var(--ink)) 50%/100% 3px no-repeat,linear-gradient(var(--ink),var(--ink)) 50%/3px 100% no-repeat}
+#idx [open] summary::after{background-size:100% 3px,0 0}
+#idx summary:hover h3{color:var(--act)}#idx summary:focus-visible{outline:0}#idx summary:focus-visible h3{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:6px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,230px),1fr));gap:22px 14px;padding:14px 0 40px}
+.tiles a{text-decoration:none;font-weight:600;line-height:1.3}
+.tiles figure{aspect-ratio:1;background:var(--g);overflow:hidden;display:grid;place-items:center;margin-bottom:9px}
+.tiles .c img{width:84%;height:84%;object-fit:contain;transition:transform .35s}.tiles .p img{width:100%;height:100%;object-fit:cover;object-position:var(--o,50%) 50%;transition:transform .35s}.tiles a:hover .p img{transform:scale(1.04)}
+.tiles a:hover .c img{transform:scale(1.06) rotate(-1.5deg)}.tiles a:hover{color:var(--act)}
+.tiles small{display:block;font-size:15px;font-weight:400;color:var(--soft)}
+@media(max-width:600px){#idx summary i img:nth-child(n+2){display:none}#idx summary img{max-width:70px}#idx summary h3{font-size:27px;white-space:nowrap}#idx summary{gap:10px}#idx summary>span{display:none}}
+</style>
+<section id="all" class="wrap">
+  <h2>All the work</h2>
+  <p>27 projects, filed by type, newest first.</p>
+  <div id="idx"></div>
+</section>
 
+<style>
+#about{position:relative;background:#2b22d6;color:#fff}
+.me{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);padding-block:clamp(48px,7vw,100px);align-items:center}
+.me figcaption{padding-top:10px;font-size:15px}
+.me p{font-size:clamp(18px,1.6vw,21px);line-height:1.5;max-width:52ch;margin-top:20px}
+.cv{position:relative;background:var(--bg);padding-block:clamp(48px,7vw,96px)}
+.cv h3{margin:0 0 6px}
+.job{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,5fr) minmax(0,7fr);gap:6px 32px;padding-block:20px;border-top:1px solid var(--line)}
+.job span{color:var(--soft)}.job strong{display:block;line-height:1.3}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;padding-top:44px;border-top:1px solid var(--line)}
+.cols p+p{margin-top:10px}
+@media(max-width:800px){.me,.job,.cols{grid-template-columns:minmax(0,1fr)}.me figure{max-width:340px}}
+</style>
+<section id="about" class="wrap"><div class="me">
+  <figure><img src="cut/tote.webp" width="897" height="1198" alt="Tote bag printed with a person's legs, a big white dog and a blue cat" loading="lazy"><figcaption>全家福 (Family portrait), printed on a tote</figcaption></figure>
+  <div><h2>More like a questioner of the system</h2>
+  <p>I'm obsessed with challenging and reshaping our routines of interacting with the digital world. I design new languages that allow unspoken selves to be heard and understood.</p>
+  <p>Right now I'm making Humid Season (回南天), a psychological horror game about a mother and a daughter.</p>
+  <p>I'm studying for an MS at NYU's Center for Urban Science and Progress, after Design and Technology at Parsons. When I'm not in code or a headset, I'm bouldering, or tattooing other people. Yes, I'm also a licensed tattoo artist.</p></div>
+</div></section>
+
+<section class="cv wrap" aria-label="Experience">
+  <h2 style="margin-bottom:34px">Experience</h2>
+  <div id="jobs"></div>
+  <div class="cols">
+    <div><h3>Shown</h3><p>MoCCA Arts Festival 2025, New York. Selected to represent Parsons at the university booth with “Sleeping Beauty” and “Young, Wild and Free”.</p></div>
+    <div><h3>Works with</h3><p>Unity (VR/AR), Blender, Xcode, p5.js, Arduino, Figma, After Effects, Photoshop, Illustrator, Premiere, FL Studio.</p><p>JavaScript, C# for Unity, basic Swift.</p></div>
+    <div><h3>Speaks</h3><p>Mandarin (native), English (fluent), American Sign Language (proficient).</p></div>
+  </div>
+</section>
+</main>
+
+<style>
+footer{position:relative;background:#ff9330;color:#17124f;padding-block:clamp(56px,8vw,120px) 30px}
+footer .mail{display:inline-block;font-size:clamp(31px,7.6vw,118px);font-family:"Londrina Solid",Impact,sans-serif;font-weight:900;line-height:1.1;text-decoration-thickness:3px;text-underline-offset:.14em;margin:18px 0 26px}
+footer .mail:hover{color:#2b22d6}
+footer button{background:#17124f;color:#fff;border:0;border-radius:99px;min-height:46px;padding:0 22px;font-weight:700}
+footer div{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;margin-top:clamp(48px,8vw,110px)}
+</style>
+<footer id="contact" class="wrap">
+  <h2>Say hello</h2>
+  <a class="mail" href="mailto:lilgreeeenn@gmail.com">lilgreeeenn@gmail.com</a><br>
+  <button id="copy" type="button">Copy email</button>
+  <div><span>Xuanyi Wang, New York</span><a href="Xuanyi_Wang_Resume.png">Resume</a><a href="#top">Back to the window</a></div>
+</footer>
+</div>
+
+<style>
+#case{background:var(--bg);color:var(--ink);min-height:100vh}
+#case.night{--bg:#0f1f33;--ink:#e9f4fb;--soft:#a3bdd2;--line:#33506c}
+.top{position:relative;background:var(--g);color:var(--t);padding-block:18px clamp(28px,4vw,56px);min-height:min(86svh,820px);overflow:hidden;display:flex;flex-direction:column}
+.top nav{display:flex;justify-content:space-between;font-weight:600;position:relative;z-index:1}
+.top nav a{padding:10px 0;text-underline-offset:5px}
+.top>div{position:relative;z-index:1;width:min(44%,640px);margin-top:auto}
+.top h1{font-size:clamp(60px,8.8vw,150px);line-height:.9;text-wrap:balance;margin:0}
+.top p{font-size:clamp(19px,1.9vw,27px);line-height:1.3;max-width:30ch;margin-top:22px;font-weight:500;text-wrap:pretty}
+.top>img{position:absolute;right:var(--r,4vw);bottom:var(--b,0px);max-height:var(--h,88%);max-width:var(--w,54%);width:auto;height:auto}
+.top.lead>img{right:0;top:0;height:100%;max-height:none;width:62%;max-width:none;object-fit:cover;object-position:100% 40%}.top.lead>div{width:33%}.top.lead h1{font-size:clamp(56px,7.6vw,128px)}
+.top.p>img{right:0;bottom:0;max-height:100%;max-width:62%}.top.p>div{width:34%}.top.p h1{font-size:clamp(56px,7.4vw,124px)}
+@media(max-width:760px){.top{min-height:0}.top>div{width:100%;margin-top:44px}.top.lead>div,.top.p>div{width:100%}.top>img,.top.p>img,.top.lead>img{position:static;align-self:flex-end;max-width:100%;width:auto;height:auto;max-height:52svh;margin:20px 0 calc(var(--b,0px) - 28px)}}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:20px 32px;padding-block:34px}
+.facts dt{color:var(--soft)}.facts dd{font-weight:600}
+.go{display:flex;flex-wrap:wrap;gap:12px;padding-bottom:36px}
+.go a{background:var(--blue);color:#fff;border-radius:99px;padding:11px 22px;font-weight:600;text-decoration:none}.go a:hover{background:#17124f}
+.part{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:20px clamp(24px,5vw,80px);padding-block:clamp(36px,5vw,72px)}
+.part h2{font-size:clamp(34px,3.9vw,56px)}
+.part p{font-size:19px;max-width:62ch}.part p+p,.part ul+p{margin-top:14px}
+.part .full{grid-column:1/-1;width:100%;margin:12px 0 0}.part figure{margin-top:28px;background:var(--g);padding:clamp(18px,4vw,56px)}.part figure img{margin:auto;max-height:70vh;width:auto}
+.steps{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.steps li{background:var(--g);color:var(--t);padding:12px 18px;font-weight:600}
+.more{columns:2;column-gap:16px;padding-bottom:70px}.more img{width:100%;margin-bottom:16px;break-inside:avoid}.more button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;margin-bottom:16px;break-inside:avoid}.more button img{margin:0}.odd button:first-child{column-span:all}
+.more.read{columns:1;max-width:1180px;margin-inline:auto}.more.read button{margin-bottom:10px}.hint{display:none}
+@media(max-width:700px){.read .sp{overflow-x:auto}.read .sp img{width:200%;max-width:none}.hint{display:block;color:var(--soft);padding-bottom:12px}}
+#lb{border:0;padding:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#0b0b10;color:#fff}#lb::backdrop{background:#0b0b10}
+#lb img{width:100%;height:100%;object-fit:contain;touch-action:pinch-zoom}
+#lb button{position:absolute;background:#0b0b10cc;color:#fff;border:0;border-radius:99px;min-width:48px;min-height:48px;padding:0 18px;font-weight:600}#lbx{top:14px;right:14px}#lbp{left:14px;bottom:14px}#lbn{right:14px;bottom:14px}
+@media(max-width:700px){.more{columns:1}}
+.nextup{display:block;background:var(--g);color:var(--t);text-decoration:none;padding-block:clamp(36px,6vw,80px)}
+.nextup{position:relative;overflow:hidden;font-weight:600}.nextup h2{font-size:clamp(48px,8vw,120px)}.nextup img{position:absolute;right:5vw;bottom:0;height:88%;width:auto;max-width:34%;object-fit:contain;object-position:50% 100%}.nextup h2{position:relative;z-index:1}
+@media(max-width:700px){.nextup h2{max-width:62%}.nextup img{max-width:32%;right:12px}}
+@media(max-width:800px){.part{grid-template-columns:minmax(0,1fr)}}
+</style>
+<article id="case" tabindex="-1" hidden></article>
+<dialog id="lb" aria-label="Picture viewer"><img id="lbi" alt=""><button id="lbx" type="button">Close</button><button id="lbp" type="button">Previous</button><button id="lbn" type="button">Next</button></dialog>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+// s slug, t title, i cut-out in cut/ (or p: full picture in img/), g ground, k text colour, l one line, v layout tweaks, n stills in img/
+const P=[
+{s:'humid-season',o:'25%',lead:1,n:'hnt-sink hnt-class hnt-sofa hnt-stairs hnt-work hnt-home hnt-phone'.split(' '),t:'Humid Season',p:'hnt',d:'In development, 2026',g:'#1c3350',k:'#e9f4fb',
+ l:'A psychological horror game about a mother, a daughter and a home where the walls sweat.',mk:'Unity 6, Blender, 2D illustration',ro:'Solo developer: story, design, art, code',
+ b:[['April 2013, southern China','<p>回南天 is the stretch of spring when warm, wet air comes back and everything indoors starts to drip. Walls sweat, mirrors fog, nothing dries.</p><p>Humid Season is a first-person narrative game set in those days, during gaokao season. You are a daughter at home, and home is where something is wrong.</p>','hnt-door','A girl in school uniform crouches by the front door',1],
+ ['Mom’s schedule is the rulebook','<p>The horror runs on household rules. There is a timetable for the day, and breaking it has consequences. You can be a good kid. You can also open the door.</p>','hnt-peep','A girl seen through the peephole, looking back',1],
+ ['A 3D world that turns into a painting','<p>The game begins in 3D. As her state of mind shifts, words start to float in the rooms, and illustration slowly takes over until the world is flat colour. The look tells you where she is in her head.</p>','hnt-library','Two girls share earphones on a library floor',1],
+ ['Love that holds too tight','<p>I want players to remember their own childhood home, and to leave with a complicated feeling about Mom: love, the fear of being abandoned, and the need to pull away.</p>','hnt-hand','A large open hand reaches toward a girl who shields herself',1],
+ ['On paper too','<p>The paintings on this page belong to a printed art book that grows alongside the game.</p>','hnt-faces','Two girls asleep face to face',1]]},
+{s:'dusty-memories',o:'15%',n:'1801 1802 1803 1804 1805'.split(' '),t:'Dusty Memories',m:'pano',p:'1801',d:'December 2024',g:'#ff5cb8',k:'#14060f',
+ l:'When people die here, their memories turn to dangerous dust. Someone has to sweep it up.',mk:'2D animation, VR for Apple Vision Pro, website',
+ a:[['Read the comic','#dusty-memories-comic'],['See the archive site','https://lilgreeenn.github.io/202412/'],['Watch the film','https://www.youtube.com/watch?v=Pj9aV0__WJo']],
+ b:[['One world, told in three media','<p>Dusty Memories is a transmedia narrative built on one premise: memories become collectible solids. Identities are assigned, memories are recycled, and a body is only a temporary vessel. A person’s history, emotions and self can be overwritten, replaced or erased.</p>'],
+ ['What each medium does','<p><b>The comic</b> shows the institution and the protagonist’s point of view. <b>The animation</b>, in 2D and VR, goes into the characters’ emotions and the story’s origins. <b>The website</b> poses as an official archive, documenting the world and its erased histories.</p>',0],
+ ['Drawing a room you can stand in','<p>I wanted a hand-drawn film you could be inside, seen from a hovering camera. So I modeled the room and characters in 3D, animated them, and rendered each frame as a 360-degree image. Then I redrew every frame by hand. That was the hardest part, and it is why it still feels drawn.</p><ul class="steps"><li>Model in 3D</li><li>Animate</li><li>Render in 360</li><li>Redraw every frame</li><li>Watch in Apple Vision Pro</li></ul>'],
+ ['From spectator to participant','<ul class="steps"><li>Flat: comic</li><li>Timed: animation</li><li>Immersive: VR</li><li>Archived: website</li></ul>']]},
+{s:'kberkill',snd:0,full:1,vid:1,n:'2006 2007'.split(' '),t:'KberKill',i:'kgirl',d:'May 2025',g:'#ffd3ec',k:'#3a1a7c',v:'--r:51vw;--h:66%;--w:22%',
+ l:'A candy-coloured VR murder puzzle. It looks beautiful and is uncomfortable inside.',mk:'Unity, Xcode, Blender, for Apple Vision Pro',ro:'Game designer, 3D modeler, developer',tm:'5 people, with Mere Cui, Duoduo Lui, Jade Zhang and Jessica Zhu',
+ a:[['Watch the full demo','https://vimeo.com/1086496618']],
+ b:[['You wake up in a white room','<p>A television gives you instructions. A slot machine assigns your mission. You walk the room in a headset, reason out who the target is, find the right items and unlock different endings.</p><ul class="steps"><li>Wake up</li><li>Play the slot machine</li><li>Confirm the target</li><li>Explore for weapons</li><li>Execute</li></ul>'],
+ ['Murder as a delivery app','<p>The name and the app structure come from UberEats. There are orders, target cards, leaderboards and positive reviews. Killing becomes a routine service in a cute, candy-coloured world, and that is the irony.</p>'],
+ ['As cute as possible','<p>The 2D characters had to be sweet and cartoonish, all candy colours, like a sweet dream.</p>','kslots','The slot machine that assigns your mission'],
+ ['Making 3D look like plastic toys','<p>How do you keep Y2K cuteness and eeriness in a 3D model? I modeled the characters in Blender, then hand-painted 2D textures onto everything: characters, weapons, slot machines. The objects keep the volume of 3D and the vibrancy of hand painting.</p>','ksculpt','Character sculpt in Blender']]},
+{s:'young-wild-and-free',n:'1102 1104 1105 1106 1107 1108'.split(' '),read:1,t:'Young, Wild and Free',p:'1101',d:'November 2024',g:'#2b22d6',k:'#fff',
+ l:'A comic drawn from interviews with the factory teenagers who once called themselves Shamate.',mk:'In-depth interviews, narrative analysis, comic',ro:'Researcher, interviewer, author',
+ b:[['Why I asked','<p>I grew up in Shenzhen, a city shaped by migrant labor. I knew the Shamate subculture mostly from the internet, where it was treated as retro, funny or something to ridicule. I realised my understanding came from stigma and not from anyone’s life, so I went and talked to people.</p><p>Shamate, a transliteration of the English word “smart”, was popular in China from the late 2000s to the early 2010s: exaggerated, colourful hair and clothes, borrowed from visual kei and Western alternative styles.</p>'],
+ ['Who I talked to','<p>Six former members, now aged 36 to 40. They had left small towns for industrial Guangdong around 2008 and started factory work between 16 and 18, sharing dorm rooms with up to twelve people. All are parents now. None has told their partner about their Shamate past.</p>'],
+ ['What I learned','<p>The look was a way to be seen in a system that treated young workers as replaceable, and a way to recognise each other. For women it was also a temporary escape from family control. It ended under online ridicule and the pressure to grow up.</p>']]},
+{s:'shadow-ball',q:'shadow-tile',snd:3,n:'shadow'.split(' '),t:'Shadow Ball',m:'stage',p:'shadow',d:'May 2025',g:'#4b0f0a',k:'#f9dd83',
+ l:'A co-op game for two to four players where your personality is your ability.',mk:'Unity',ro:'2D animation, character animation, Unity programming',tm:'2 people, with Tianyi Li',
+ a:[['Watch it played','https://youtu.be/ZB6g21gglMg']],
+ b:[['The real obstacle to teamwork','<p>Most cooperative games only test skill. In reality the hard part is that people are different, and that is rarely made into a game. Shadow Ball turns Jung’s cognitive functions into mechanics, so players feel how unlike minds can work together.</p>'],
+ ['A legend to open it','<p>The game starts with a short shadow play. A great snake swallows the sun and lays a glowing egg in the grass. Four figures creep out and kick the egg, trying to take the sun back.</p>'],
+ ['Four temperaments, four powers','<p>The four characters are Sheng, Dan, Jing and Chou, after the role types of traditional Chinese opera.</p><ul class="steps"><li>Friendly: heals</li><li>Extroverted: speeds up</li><li>Shy: slows down</li><li>Calm leader: amplifies</li></ul>','puppets','The four characters'],
+ ['Kick, pass, control','<p>The core mechanic comes from cuju, the ancient Chinese ball game. Players guide glowing spirit balls through arenas made of paper-cut and shadow puppetry, with timing and coordination. The giant snake waits at the end.</p>','snake','The boss']]},
+{s:'cityquest',snd:0,full:1,t:'CityQuest',m:'phone',i:'hand',d:'February 2025',g:'#00853e',k:'#fff',v:'--r:7vw;--w:60%',
+ l:'Tap a sticker in a subway station. Collect the station. Look up from your phone.',mk:'Swift, Xcode, NFC, Figma',ro:'Coder, designer, 3D modeler',tm:'3 people, with Carla Budar and Xinyi Shen',
+ a:[['Watch the demo','https://vimeo.com/1086353325']],
+ b:[['Point A to point B','<p>Our bodies are in the city while our attention is trapped in our devices. The subway makes it worse: a closed passage from A to B. CityQuest asks whether technology can pull attention back to reality and make movement a way to engage with the city.</p>'],
+ ['A commute that is a treasure hunt','<ul class="steps"><li>Find the sticker</li><li>Tap it</li><li>Unlock the station</li><li>Keep collecting</li></ul><p>We compared other ways in, such as GPS and QR codes, and settled on an NFC tap. Each tap unlocks an illustrated icon for that station.</p>','stations','Station icons'],
+ ['The app','<p>Train and station information, subway facts, a progress tracker, saved data and double-scan prevention, with haptics, sound and animation on every unlock.</p>','phones','Progress, achievements, station, collection and scan screens']]},
+{s:'layoff-survive',game:1,n:'1400 1401 1402 1403 1404 1405 1406 1407 1408 1409'.split(' '),t:'Layoff! Survive!',m:'stage',p:'1402',d:'May 2024',g:'#17102e',k:'#b9f04a',
+ l:'The company is hosting a survival game. Only the survivors keep their jobs.',mk:'2D animation, interactive video, VR for Apple Vision Pro',
+ b:[['Where it came from','<p>It started with the contrast between “weight loss” and “layoffs”. I narrowed it to layoffs and made them a game: the company cuts staff by making them compete.</p><p>The employees are company archetypes. The veteran, 43, has given twenty years. The striver, 25, works twelve hours a day. The complainer, 29, never stops complaining. Whatever strategy they choose, the system consumes them all as a resource.</p>'],
+ ['You choose for him','<p>The protagonist, A, is an employee picked to take part. He must make choices through three brutal levels: land, sea and tower. Your choices decide how it ends for him. There are four endings.</p><p>If you are very lucky, you get to watch other people play the survival game from a seat in a VR movie theater.</p>']]},
+{s:'running-life',m:'stage',snd:0,full:1,o:'60%',n:'1501 1502 1503 1504 1505 1506 1507'.split(' '),t:'Running Life',p:'1500',d:'December 2025',g:'#0a55d8',k:'#fff',mk:'2D animation',l:'I don’t like running. Since when? A 2D animated short about one afternoon on a school track.'},
+{s:'high',t:'High',p:'high',d:'October 2024',g:'#f6ee2c',k:'#1b1066',mk:'Procreate',l:'Illustration.'},
+{s:'astrocaria',n:'2701 2702 2703 2704 2705 2706 2707 2708 2709 2710 2711 2712 2713'.split(' '),t:'Astrocaria',p:'2700',d:'December 2023',g:'#ff4a93',k:'#0a0a0a',mk:'AR, AI',l:'Welcome to the Museum of Astrocaria, where every gallery proves how wise the government has been.',a:[['Visit the museum','https://newart.city/show/astrocaria']],x:'<p>An online museum for a nation that does not exist. It guides you from the Dawn of Unity to The Radiant Leader, and thanks you for sharing its proud culture.</p>'},
+{s:'sleeping-beauty',n:'ps1'.split(' '),t:'Sleeping Beauty',p:'sleeping',d:'September 2024',g:'#7c0f2c',k:'#fff',mk:'Procreate',l:'Illustration. Shown at MoCCA Arts Festival 2025.'},
+{s:'living-in-internet-world',o:'60%',n:'111 112 113 114'.split(' '),t:'Living in Internet World',p:'1',d:'October 2023',g:'#c3d3f4',k:'#6b0812',mk:'Air pump, wearable',l:'NPCs, but in reality.',a:[['See the process deck','https://docs.google.com/presentation/d/11ZJzm3Bc2oZ_NtaMEWC43mx1F-GB4C-2lYUuD-ikChw/edit?usp=sharing']]},
+{s:'dusty-memories-comic',n:'1011 1012 1013 1014 1015 1016 1017 1018 1019 1020 1021 1022 1023'.split(' '),read:1,t:'Dusty Memories, the comic',p:'1010',d:'October 2024',g:'#dff56a',k:'#1a1a1a',mk:'Comic',l:'Alica recycles the dust of the dead. She also secretly absorbs it.',x:'<p>Raised in a segregated community of janitors, Alica is responsible for recycling memory dust to maintain social order. In secret she absorbs the memories and lives through forbidden moments.</p>',a:[['Read the comic','https://drive.google.com/file/d/1lnvFNaVhuJOKEi6Tla3dqlv0U1OVznpb/view']]},
+{s:'back-to-the-old-town',o:'66%',n:'411 412 413'.split(' '),t:'Back to the Old Town',p:'4',d:'October 2023',g:'#c6c6ca',k:'#0d5055',mk:'Pulse sensor, LEDs',l:'A Dunhuang-inspired garment that changes colour with the wearer’s heart rate.'},
+{s:'musikaj',q:'21111',o:'0%',n:'2100 21111 211 212 213 214 215'.split(' '),t:'MusikaJ',p:'210',d:'October 2024',g:'#df00a6',k:'#fff',mk:'JavaScript',l:'Make your own music, and keep the memory of hearing it live.',a:[['Open the site','https://lilgreeenn.github.io/MusikaJ/index.html']]},
+{s:'dream',q:'1609',o:'35%',n:'1602 1603 1604 1605 1606 1607 1608 1609 1610 1611 1612 1613 1614 1615'.split(' '),t:'Dream',p:'1601',d:'December 2023',g:'#96705f',k:'#fff',mk:'p5.js, Blender',l:'A small RPG about collecting items, combining them and finding memories by touch.',a:[['Play it','https://editor.p5js.org/wangx078/full/ggxC3KZkW']]},
+{s:'bride',n:'611 612 613 614 615'.split(' '),t:'Bride',p:'610',d:'February 2023',g:'#33200f',k:'#ffe9cf',mk:'Upcycled garments',l:'An upcycled bridal look.'},
+{s:'print-studio',n:'ps1 ps2 ps55 ps4 ps5'.split(' '),t:'Print studio',i:'tote',d:'2025',g:'#ff9330',k:'#17124f',v:'--b:8%',mk:'Screen printing, lithography, relief wood carving',l:'Prints from the studio.'},
+{s:'gululubot',n:'1201 1202 1203'.split(' '),t:'GululuBot',p:'1200',d:'April 2024',g:'#dedfff',k:'#17124f',mk:'JavaScript, AI',l:'Talk to my dog!',a:[['Talk to Gululu','https://lilgreeenn.github.io/gululubot/']]},
+{s:'upcycle-high-fashion',o:'50%',n:'711 712 713 714 715 716'.split(' '),t:'Upcycle High Fashion',p:'710',d:'May 2024',g:'#0a0807',k:'#f3e9e4',mk:'Upcycled garments',l:'High fashion from discarded clothes.'},
+{s:'red',o:'47%',n:'red1 red3 red4'.split(' '),t:'Red',p:'red2',d:'December 2025',g:'#c3ac93',k:'#8d0f12',mk:'Machine knitting on a Dubied machine',l:'A machine-knitted dress.'},
+{s:'music-diary',n:'2500 2501'.split(' '),t:'Music Diary',i:'diary',d:'March 2025',g:'#f7efdd',k:'#17124f',v:'--b:9%;--r:9vw',mk:'Xcode',l:'Record your mood along with the song you are listening to.'},
+{s:'abandon-garden',o:'88%',n:'911 912 913'.split(' '),t:'Abandon Garden',p:'910',d:'May 2023',g:'#33230f',k:'#f7dcae',mk:'Machine knitting',l:'A garment overgrown.'},
+{s:'hand-painted',n:'2201 2203 2204 2205'.split(' '),t:'Hand Painted',p:'2200',d:'December 2023',g:'#49e4f2',k:'#0a0a0a',mk:'p5.js, ml5.js Handpose',l:'Turn on your webcam and your index finger becomes a brush. No mouse or stylus needed.',a:[['Paint with your finger','https://editor.p5js.org/wangx078/full/UKv3KlRYB']]},
+{s:'pure',n:'811 812 813 814'.split(' '),t:'Pure',p:'810',d:'December 2024',g:'#e6ddcf',k:'#4a1630',mk:'Machine knitting',l:'A machine-knitted set.'},
+{s:'run',n:'511 512 513 514'.split(' '),t:'Run',p:'510',d:'May 2023',g:'#1d1109',k:'#f0cfa2',mk:'Beads',l:'A beaded garment.'},
+{s:'keep-maddy-tucked-away',m:'stage',n:'maddy-board maddy-bells maddy-sit maddy-top maddy-heart maddy-glitch maddy-kamimi maddy-poster'.split(' '),o:'30%',t:'Keep Maddy Tucked Away',p:'maddy',d:'December 2026',g:'#f0d3bd',k:'#6e1a14',mk:'Unreal Engine, OptiTrack motion capture, Blender, Tripo, Meshy AI, AI image generation, Figma',l:'A live motion-capture show. One performer, one chameleon, and a feeling that will not stay put.',ro:'Production coordinator, documentation, part of the 3D modeling, rigging and animation',tm:'5 people, with William Yao (performer, concept), Shentong Yu (Unreal Engine, rigging), Emilee Mayling (environment visuals, 3D art), Gerardo Ivan Abogado Villamil (story, music and sound). Instructor: Matthew Rader',
+ a:[['Read the full documentation','https://celestial-asphalt-2d0.notion.site/Keep-Maddy-Tucked-Away-Project-Documentation-4376737dafc28146ad13e74b1716f5ce']],
+ b:[['Theater with a digital double','<p>A performer in a mocap suit drives Mr. Kamimi, a chameleon, live on a large screen. The audience watches the body and its double at the same time. Kamimi stretches, exercises and dances in unison with everyone else to keep Maddy, the panic inside, tucked away. Then the screen breaks into glitch and the performer is left alone in the light.</p><p>We performed it twice on December 16, 2026, at the Brooklyn Navy Yard.</p>','maddy-stage','The performer in a mocap suit on the stage floor, among coloured tape marks',1],
+ ['What I did','<p>I kept a five-person team moving from kickoff to show day in six weeks: schedule, milestones and rehearsals. I also wrote and assembled the project documentation.</p>'],
+ ['What I built in Blender','<p>I modeled, rigged and animated the stomach that inflates and fills the bath, and the monster that breaks out in the finale. I also modeled the stomach room around it. All three are on the big screen in the show.</p><p>I used an AI-assisted workflow, with Tripo for the models, which got me from an idea to a rigged character much faster than usual.</p><div class="duo"><video src="vid/maddy-stomach.mp4" poster="img/maddy-stomach-poster.jpg" width="1040" height="600" muted loop playsinline preload="none" aria-label="The stomach inflating in Blender"></video><video src="vid/maddy-monster.mp4" poster="img/maddy-monster-poster.jpg" width="1040" height="600" muted loop playsinline preload="none" aria-label="The three-eyed monster moving in Blender"></video></div>','maddy-room','The stomach room modeled in Blender, with the stomach selected',1],
+ ['A world that answers back','<p>My teammates built the scenes in Unreal Engine. Emilee Mayling led the environment visuals and Shentong Yu made them interactive. Mushrooms ring like bells when Kamimi touches them. The bath ripples with every sit-up.</p><p>The pictures below show the whole team’s work.</p>','maddy-pool','Mr. Kamimi sitting in a bath beside a giant veined organ',1]]}
+];
+const sndBtn=p=>p.snd===undefined?'':`<button class="snd" type="button" data-at="${p.snd}"${p.full?` data-full="vid/${p.s}-full.mp4"`:''} aria-pressed="false">Play with sound</button>`;
+const pic=(p,z)=>`<img src="${p.i?`cut/${p.i}`:`img/${p.p}`}.webp" alt="${p.t}"${z?' loading="lazy"':''}>`;
+const film=p=>p.vid?`<figure class="film"><video src="vid/${p.s}.mp4" poster="img/${p.s}-poster.jpg" width="1280" height="896" muted loop playsinline preload="none" aria-label="${p.t} gameplay"></video>${sndBtn(p)}</figure>`:'';
+const clip=(p,w,h,c)=>`<video class="${c}" src="vid/${p.s}.mp4" poster="img/${p.s}-poster.jpg" width="${w}" height="${h}" muted loop playsinline preload="none" aria-label="${p.t}, silent clip"></video>`;
+const media={
+  pano:p=>`<figure class="pano"><canvas tabindex="0" role="img" aria-label="360 degree line drawing of the memory lab. Drag or use the arrow keys to look around."></canvas><figcaption>Drag to look around</figcaption></figure>`,
+  stage:p=>p.game?gameBox(p):`<figure class="show">${clip(p,1600,900,'')}${sndBtn(p)}</figure>`,
+  phone:p=>`<figure class="app"><span>${[1,2,3,4,5,6].map(n=>`<img src="cut/st${n}.webp" alt="" loading="lazy">`).join('')}</span>${clip(p,592,1280,'ph1')}${sndBtn(p)}</figure>`};
+const showFilm=()=>`<section class="tall wrap"><video src="vid/maddy-full.mp4" poster="img/maddy-full-poster.jpg" width="810" height="1440" controls playsinline preload="none" aria-label="Full recording of the show"></video><div><h2>The whole show</h2><p>Seven minutes. The live animation, the performer on stage and our storyboard, side by side.</p></div></section>`;
+const film360=()=>`<section class="cine" aria-label="Watch Dusty Memories in 360"><figure class="pano"><video src="vid/dusty-360.mp4" preload="none" playsinline hidden></video><canvas tabindex="0" role="img" aria-label="Dusty Memories, 360 degree film. Drag or use the arrow keys to look around."></canvas><button class="big" type="button">Watch in 360</button><figcaption>Drag to look around while it plays</figcaption></figure>
+<div class="ctl"><button type="button" data-c="play">Play</button><button type="button" data-c="mute">Sound off</button><input id="seek" type="range" min="0" max="114" step=".1" value="0" aria-label="Position in the film"><output>0:00 / 1:54</output><button type="button" data-c="front">Face front</button><button type="button" data-c="full">Full screen</button></div></section>`;
+const gameBox=p=>`<figure class="show game"><span class="gs">${clip(p,1600,900,'')}<figure class="pano" hidden><video playsinline preload="none" hidden></video><canvas tabindex="0" role="img" aria-label="A 360 degree cinema. Drag or use the arrow keys to look around." data-still="img/lay-audience.jpg" data-fov=".66" data-pit="-.02"></canvas><figcaption>Drag to look around the cinema</figcaption></figure><button class="big" type="button">Play the layoff game</button><section class="pick" hidden></section><section class="end" hidden></section></span>
+<section class="gbar" hidden><button type="button" data-g="play">Pause</button><button type="button" data-g="skip">Skip to the choice</button><progress max="1" value="0" aria-label="Progress in this scene"></progress><button type="button" data-g="mute">Sound off</button><button type="button" data-g="full">Full screen</button></section></figure>`;
+const box=p=>p.m==='pano'||p.game||p.snd!==undefined;
+const vis=(p,z)=>p.m?media[p.m](p):film(p)+pic(p,z);
+const col=p=>`--g:${p.g};--t:${p.k};${p.v||''}`;
+const by=x=>P.find(p=>p.s===x);
+['cityquest','kberkill','dusty-memories','layoff-survive','humid-season'].forEach(x=>P.unshift(...P.splice(P.indexOf(by(x)),1)));
+
+$('work').innerHTML=['humid-season','layoff-survive','dusty-memories','kberkill','cityquest'].map(by).map(p=>`<${box(p)?'section':'a'} class="feat${p.lead?' lead':p.m?' '+p.m+'s':p.i?'':' pic'}"${box(p)?'':` href="#${p.s}"`} style="${col(p)}"><div><h2>${p.t}</h2><p>${p.l}</p>${box(p)?`<a class="go1" href="#${p.s}">Read the case</a>`:'<b>Read the case</b>'}<small>${p.mk}. ${p.d}.</small></div>${vis(p,1)}</${box(p)?'section':'a'}>`).join('');
+
+const drawers=[['Games','humid-season kberkill shadow-ball'],['Film and animation','dusty-memories layoff-survive keep-maddy-tucked-away running-life'],['Apps, web and AR','cityquest music-diary musikaj astrocaria'],['Comics and illustration','young-wild-and-free dusty-memories-comic high sleeping-beauty'],['Fashion','living-in-internet-world pure back-to-the-old-town red upcycle-high-fashion bride run abandon-garden'],['Print','print-studio'],['Small experiments','gululubot dream hand-painted']];
+// newest first; work in development leads, a bare year counts as the end of that year
+const when=p=>/develop/.test(p.d)?1e6:+p.d.slice(-4)*12+(+new Date(p.d.slice(0,-5)+' 1, 2000').getMonth()||(/^\d/.test(p.d)?11:0));
+$('idx').innerHTML=drawers.map(([t,l])=>{const a=l.split(' ').map(by).sort((x,y)=>when(y)-when(x));return `<details name="idx"><summary><h3>${t}</h3><span>${a.length}</span><i aria-hidden="true">${a.slice(0,3).map(p=>p.i?`<img src="cut/${p.i}.webp" alt="" loading="lazy">`:`<img class="ph" src="img/${p.p}.webp" alt="" loading="lazy">`).join('')}</i></summary><div class="tiles">${a.map(p=>`<a href="#${p.s}" style="--g:${p.g}${p.o?`;--o:${p.o}`:''}"><figure class="${p.i&&!p.q?'c':'p'}">${p.q?`<img src="img/${p.q}.webp" alt="${p.t}" loading="lazy">`:pic(p,1)}</figure>${p.t}<small>${p.d.slice(-4)}</small></a>`).join('')}</div></details>`}).join('');
+
+$('jobs').innerHTML=[
+['Jul 2025 to now','Tattoo artist, NYC licensed','Self-employed, New York and Shenzhen','Turns clients’ personal stories into custom designs, from first interview to finished tattoo.'],
+['Aug to Dec 2025','Website developer and technical support','Marigold Star Design LLC, New York','Built a complete e-commerce site for Yenoh Home: UI/UX, cart and checkout, Stripe and PayPal.'],
+['Jul to Dec 2024','Digital media and edtech intern','Shenzhen Longing Innovative Aviation Technology','Taught drone assembly and flight to elementary students. Redesigned the company’s IP character.'],
+['Aug to Sep 2023','Intern','Palwo, Shenzhen','Made AI-assisted visuals and After Effects motion demos with the engineering team.'],
+['Jun to Aug 2023','Design assistant','Shenzhen Koradior Fashion','Worked on the product catalog, model shoots and launch presentations.'],
+['Jun to Aug 2022','Brand and IP design intern','Shenzhen 1030 Cultural and Creative','Designed festival posters and merchandise. Negotiated co-branding with local coffee shops.']
+].map(j=>`<div class="job"><span>${j[0]}</span><div><strong>${j[1]}</strong><span>${j[2]}</span></div><p>${j[3]}</p></div>`).join('');
+
+/* case pages, routed on the hash */
+let back=0,inCase=false;
+const route=()=>{
+  for(const v of document.querySelectorAll('#case video'))v.pause();const h=location.hash.slice(1),n=P.findIndex(p=>p.s===h),c=$('case');
+  if(n<0){
+    c.hidden=true;$('home').hidden=false;document.title='Xuanyi Wang';
+    if(inCase){inCase=false;if(!h||h==='top'||h==='all')scrollTo({top:h==='top'?0:back,behavior:'instant'});else $(h)?.scrollIntoView()}
+    else if(h==='top')scrollTo(0,0);
+    return}
+  if(!inCase)back=scrollY;inCase=true;
+  const p=P[n],q=P[(n+1)%P.length];
+  const f=[['Made with',p.mk],['Date',p.d],['Role',p.ro],['Team',p.tm]].filter(x=>x[1]);
+  c.innerHTML=`<header class="top wrap${p.lead?' lead':p.m?' '+p.m+'s':p.i?'':' p'}" style="${col(p)}"><nav><a href="#all" data-back>Back</a></nav><div><h1>${p.t}</h1><p>${p.l}</p></div>${vis(p)}</header>
+  ${p.s==='dusty-memories'?film360():p.s==='keep-maddy-tucked-away'?showFilm():''}<div class="wrap"><dl class="facts">${f.map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('')}</dl>
+  ${p.a?`<div class="go">${p.a.map(x=>`<a href="${x[1]}"${x[1][0]==='#'?'':' target="_blank" rel="noopener"'}>${x[0]}</a>`).join('')}</div>`:''}
+  ${(p.b||(p.x?[['About',p.x]]:[])).map(b=>`<section class="part" style="${col(p)}"><h2>${b[0]}</h2><div>${b[1]}${b[2]&&!b[4]?`<figure><img src="cut/${b[2]}.webp" alt="${b[3]}" loading="lazy"></figure>`:''}</div>${b[4]?`<img class="full" src="img/${b[2]}.webp" alt="${b[3]}" loading="lazy">`:''}</section>`).join('')}
+  ${p.read?'<p class="hint">Slide each spread sideways to read the right-hand page.</p>':''}${p.n?`<div class="more${p.read?' read':p.n.length%2?' odd':''}">${p.n.map((o,k)=>`<button type="button"${p.read&&!['1107','1023'].includes(o)?' class="sp"':''} data-k="${k}"><img src="img/${o}.webp" alt="${p.t}, picture ${k+1} of ${p.n.length}" loading="lazy"></button>`).join('')}</div>`:''}</div>
+  <a class="nextup wrap" href="#${q.s}" style="${col(q)}"><p>Next</p><h2>${q.t}</h2>${q.i?pic(q,1):''}</a>`;
+  c.className=p.lead?'night':'';c.hidden=false;$('home').hidden=true;document.title=p.t+', Xuanyi Wang';scrollTo({top:0,behavior:'instant'});c.focus({preventScroll:true});
+};
+/* full-screen viewer for galleries */
+let set=[],cur=0;
+const show=k=>{cur=(k+set.length)%set.length;$('lbi').src=set[cur].src;$('lbi').alt=set[cur].alt};
+$('case').addEventListener('click',e=>{const b=e.target.closest('.more button');if(!b)return;set=[...b.parentNode.querySelectorAll('img')];show(+b.dataset.k);$('lb').showModal()});
+$('lbx').onclick=()=>$('lb').close();$('lbp').onclick=()=>show(cur-1);$('lbn').onclick=()=>show(cur+1);
+$('lb').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
+$('lb').addEventListener('click',e=>{if(e.target===$('lb'))$('lb').close()});
+/* 360 viewer: one full-screen triangle, the drawing sampled by view direction */
+let shot360;const load360=()=>shot360??=new Promise((ok,no)=>{const i=new Image;i.onload=()=>ok(i);i.onerror=no;i.src='img/dusty-360.webp'});
+function look(c){
+  const vd=c.parentNode.querySelector('video');c.dataset.on=1;const gl=c.getContext('webgl',{antialias:false});if(!gl){if(vd){vd.controls=true;vd.hidden=false;c.remove();return}c.parentNode.innerHTML='<img src="img/1801.webp" alt="The memory lab">';return}
+  const sh=(t,x)=>{const o=gl.createShader(t);gl.shaderSource(o,x);gl.compileShader(o);return o},pr=gl.createProgram();
+  gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 a;varying vec2 p;void main(){p=a;gl_Position=vec4(a,0.,1.);}'));
+  gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,`precision highp float;varying vec2 p;uniform vec2 v,s;uniform sampler2D t;uniform float m,z;
+void main(){vec3 d=normalize(vec3(p*s,1.));float c=cos(v.y),n=sin(v.y);d.yz=vec2(d.y*c+d.z*n,-d.y*n+d.z*c);c=cos(v.x);n=sin(v.x);d.xz=vec2(d.x*c+d.z*n,-d.x*n+d.z*c);
+c=cos(z);n=sin(z);d.yz=vec2(d.y*c+d.z*n,-d.y*n+d.z*c);
+vec3 q=texture2D(t,vec2(atan(d.x,d.z)/6.2831853+.5,.5-asin(clamp(d.y,-1.,1.))/3.1415927)).rgb;
+gl_FragColor=vec4(m>.5?q:mix(vec3(.078,.024,.059),vec3(1.,.361,.722),q.r),1.);}`));
+  gl.linkProgram(pr);gl.useProgram(pr);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0);gl.bindAttribLocation(pr,0,'a');gl.vertexAttribPointer(gl.getAttribLocation(pr,'a'),2,gl.FLOAT,false,0,0);
+  const uv=gl.getUniformLocation(pr,'v'),us=gl.getUniformLocation(pr,'s');gl.uniform1f(gl.getUniformLocation(pr,'m'),vd?1:0);gl.uniform1f(gl.getUniformLocation(pr,'z'),vd?0:.36);let yaw=vd?0:.15,pit=vd?+(c.dataset.pit??-.14):0,vx=0,on=false,ready=false,held=null,seen=-1,free=!vd&&!matchMedia('(prefers-reduced-motion:reduce)').matches,busy=false,w=0,h=0;
+  const draw=()=>{if(!ready)return;if(vd&&vd.readyState>1&&(!vd.paused||vd.currentTime!==seen)){seen=vd.currentTime;try{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,vd)}catch{}}const d=Math.min(devicePixelRatio||1,1.75),W=Math.round(c.clientWidth*d),H=Math.round(c.clientHeight*d);if(!W)return;if(W!==w||H!==h){w=c.width=W;h=c.height=H;gl.viewport(0,0,W,H)}
+    const f=Math.tan(+c.dataset.fov||(vd?.84:.72));gl.uniform2f(us,W>H?f*Math.min(1.25,W/H/1.1):f*.8,(W>H?f*Math.min(1.25,W/H/1.1):f*.8)*H/W);gl.uniform2f(uv,yaw,pit);gl.drawArrays(gl.TRIANGLES,0,3)};
+  const tick=()=>{busy=false;if(!on||!c.isConnected)return;if(!vd&&under(c)){go();return}if(!held){if(free)yaw+=.0016;yaw+=vx;vx*=.94}draw();if(free||held||Math.abs(vx)>1e-4||vd&&!vd.paused)go()};
+  const go=()=>{if(!busy&&on&&ready){busy=true;requestAnimationFrame(tick)}};
+  c.recentre=()=>{yaw=0;pit=+(c.dataset.pit??-.14);vx=0;draw()};if(vd)for(const t of['play','seeked','loadeddata'])vd.addEventListener(t,()=>{draw();go()});
+  (vd?new Promise((ok,no)=>{const i=new Image;i.onload=()=>ok(i);i.onerror=no;i.src=c.dataset.still||'img/dusty-360-film.jpg'}):load360()).then(i=>{gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());const m=gl.getParameter(gl.MAX_TEXTURE_SIZE);let src=i;if(m<i.width){src=document.createElement('canvas');src.width=m;src.height=m/2;src.getContext('2d').drawImage(i,0,0,m,m/2)}
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,src);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,vd?gl.CLAMP_TO_EDGE:gl.REPEAT);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);ready=true;seen=-1;draw();go()}).catch(()=>{});
+  c.onpointerdown=e=>{held=[e.clientX,e.clientY];free=false;c.setPointerCapture(e.pointerId);c.parentNode.classList.add('used');go()};
+  c.onpointermove=e=>{if(!held)return;const k=1.5/Math.max(c.clientWidth,360),x=e.clientX-held[0],y=e.clientY-held[1];vx=-x*k;yaw+=vx;pit=Math.max(-1.3,Math.min(1.3,pit+y*k));held=[e.clientX,e.clientY];go()};
+  c.onpointerup=c.onpointercancel=()=>held=null;
+  c.onkeydown=e=>{const a={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,.1],ArrowDown:[0,-.1]}[e.key];if(!a)return;e.preventDefault();free=false;yaw+=a[0];pit=Math.max(-1.3,Math.min(1.3,pit+a[1]));draw()};
+  const io360=new IntersectionObserver(l=>{on=l[0].isIntersecting;go()});io360.observe(c);const ro360=new ResizeObserver(draw);ro360.observe(c);
+}
+const vo=new IntersectionObserver(l=>{for(const{target:v,isIntersecting:on}of l){v.dataset.vis=on?1:0;if(on){if(!under(v))v.play().catch(()=>{})}else{v.pause();if(!v.muted)quiet(v)}}},{threshold:.25});
+const cine=()=>{const b=document.querySelector('.cine:not([data-on])');if(!b)return;b.dataset.on=1;const v=b.querySelector('video'),q=x=>b.querySelector(`[data-c=${x}]`),big=b.querySelector('.big'),bar=b.querySelector('input'),out=b.querySelector('output'),mm=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+  const go=()=>v.paused?v.play().catch(()=>{big.hidden=false;big.textContent='Tap to try again'}):v.pause();big.onclick=()=>{big.textContent='Loading';go()};q('play').onclick=go;
+  v.onplaying=()=>{big.hidden=true};v.onplay=()=>{q('play').textContent='Pause'};v.onpause=()=>{q('play').textContent='Play'};v.onended=()=>{big.textContent='Watch again';big.hidden=false};
+  q('mute').onclick=e=>{v.muted=!v.muted;e.target.textContent=v.muted?'Sound on':'Sound off'};
+  v.ontimeupdate=()=>{bar.value=v.currentTime;out.textContent=mm(v.currentTime)+' / 1:54'};bar.oninput=()=>{v.preload='auto';v.currentTime=+bar.value};
+  q('front').onclick=()=>b.querySelector('canvas').recentre?.();
+  if(!document.fullscreenEnabled)q('full').hidden=true;q('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():b.requestFullscreen().catch(()=>{q('full').hidden=true})};
+// a silent clip loops by itself; the button swaps in the full recording with sound
+const quiet=v=>{const b=v.parentNode.querySelector('.snd'),back=!v.paused;v.muted=true;if(!b)return;b.textContent='Play with sound';b.setAttribute('aria-pressed',false);if(b.dataset.full&&v.dataset.clip){v.src=v.dataset.clip;if(back)v.play().catch(()=>{})}};
+document.addEventListener('click',e=>{const b=e.target.closest('.snd');if(!b)return;const v=b.parentNode.querySelector('video');if(!v.muted)return quiet(v);
+  for(const g of document.querySelectorAll('.game'))g.halt?.();
+  for(const o of document.querySelectorAll('video'))if(o!==v&&!o.muted&&!o.paused&&o.loop)quiet(o);
+  if(b.dataset.full){v.dataset.clip??=v.getAttribute('src');v.src=b.dataset.full}else v.currentTime=+b.dataset.at;
+  v.muted=false;b.textContent='Loading';v.play().then(()=>{b.textContent='Sound off';b.setAttribute('aria-pressed',true)}).catch(()=>quiet(v))});
+const under=v=>{const f=v.closest('.feat');if(!f)return false;const n=f.nextElementSibling||$('all');return n.getBoundingClientRect().top<innerHeight*.35};
+let sc=0;addEventListener('scroll',()=>{if(sc)return;sc=requestAnimationFrame(()=>{sc=0;for(const g of document.querySelectorAll('.feat .game'))if(under(g))g.halt?.();for(const v of document.querySelectorAll('.feat video[loop]')){const u=under(v);if(u&&!v.paused){v.pause();if(!v.muted)quiet(v)}else if(!u&&v.paused&&v.dataset.vis==='1')v.play().catch(()=>{})}})},{passive:true});
+/* Layoff! Survive! as a branching film: each scene ends on its own last frame, and the viewer picks a side */
+const SCENE={
+  start:{ask:'Which hand?',to:[['Left hand','cliff'],['Right hand','audience']]},
+  cliff:{ask:'The giant is coming.',to:[['Jump off the cliff','doors'],['Fight the giant','eaten']]},
+  doors:{ask:'Which door?',to:[['Red door','rise'],['Blue door','alive']]},
+  rise:{end:'Rise!!',say:'You got promoted.'},alive:{end:'Still employed',say:'You survived another year.'},
+  eaten:{end:'Eaten by the giant',say:'You have been fired.'},audience:{end:'The audience',say:'Lucky you. You only had to watch.'}};
+const ENDS=['rise','alive','eaten','audience'];
+let seenEnds=[];try{seenEnds=JSON.parse(localStorage.getItem('layoff-endings')||'[]').filter(x=>ENDS.includes(x))}catch{}
+const game=()=>{for(const f of document.querySelectorAll('.game:not([data-on])')){f.dataset.on=1;
+  const q=x=>f.querySelector(x),gs=q('.gs'),idle=q('video[loop]'),pano=q('.pano'),big=q('.big'),pick=q('.pick'),end=q('.end'),bar=q('.gbar'),b=x=>q(`[data-g=${x}]`),el={};
+  let now=null,cur=null,muted=false,path=[];
+  const make=id=>{if(el[id])return el[id];const v=id==='audience'?pano.querySelector('video'):document.createElement('video');v.playsInline=true;v.src=`vid/lay-${id}.mp4`;if(id!=='audience'){v.hidden=true;v.className='gv';v.preload='auto';gs.prepend(v)}
+    v.onended=()=>{if(now===id)stop()};v.ontimeupdate=()=>{if(now===id)q('progress').value=v.currentTime/(v.duration||1)};
+    v.onplaying=()=>{if(now===id){big.hidden=true;b('play').textContent='Pause';if(id!=='audience')for(const o of Object.values(el))if(o!==v&&o.className==='gv')o.hidden=true}};
+    v.onpause=()=>{if(now===id&&!v.ended&&pick.hidden&&end.hidden){b('play').textContent='Play';big.textContent='Keep playing';big.hidden=false}};
+    v.onclick=()=>{if(now===id&&pick.hidden&&end.hidden)v.pause()};return el[id]=v};
+  const run=id=>{const last=cur;now=id;const S=SCENE[id];cur=make(id);if(last&&last!==cur)last.pause();
+    for(const o of document.querySelectorAll('video[loop]'))if(!o.muted)quiet(o);const c=document.querySelector('.cine video');c?.pause();for(const g of document.querySelectorAll('.game'))if(g!==f)g.halt?.();
+    idle.pause();idle.hidden=true;pick.hidden=end.hidden=true;gs.classList.remove('ended');bar.hidden=false;f.classList.add('on');
+    const aud=id==='audience';pano.hidden=!aud;pano.classList.remove('used');if(aud){for(const o of Object.values(el))if(o!==cur)o.hidden=true;const k=pano.querySelector('canvas');if(!k.dataset.on)look(k);else k.recentre?.()}else{cur.hidden=false;gs.append(cur);gs.append(pano,big,pick,end)}
+    b('skip').textContent=S.to?'Skip to the choice':'Skip to the end';for(const x of['play','skip'])b(x).disabled=false;q('progress').value=0;
+    cur.muted=muted;if(cur.currentTime)cur.currentTime=0;cur.play().catch(()=>{big.textContent='Tap to play';big.hidden=false});
+    if(S.to)for(const[,t]of S.to)if(t!=='audience')make(t)};
+  const stop=()=>{const S=SCENE[now];big.hidden=true;q('progress').value=1;for(const x of['play','skip'])b(x).disabled=true;
+    if(S.to){pick.innerHTML=`<strong><span>${S.ask}</span></strong>`+S.to.map(([t,id],n)=>`<button type="button" data-to="${id}"><span>${n?'':'← '}${t}${n?' →':''}</span></button>`).join('');pick.hidden=false;return}
+    if(!seenEnds.includes(now)){seenEnds.push(now);try{localStorage.setItem('layoff-endings',JSON.stringify(seenEnds))}catch{}}
+    const left=ENDS.length-seenEnds.length;
+    end.innerHTML=`<strong>${S.end}</strong><span>${S.say} ${left?`You have found ${seenEnds.length} of ${ENDS.length} endings.`:'You have found all four endings.'}</span><span class="found">${ENDS.map(x=>seenEnds.includes(x)?`<button type="button" data-to="${x}"${x===now?' aria-current="true"':''}>${SCENE[x].end}</button>`:'<i>Not found yet</i>').join('')}</span><span><button type="button" class="hot" data-back="1">Change my last choice</button><button type="button" data-to="start">Start over</button></span>`;
+    end.hidden=false;gs.classList.add('ended')};
+  const PARENT={cliff:'start',audience:'start',doors:'cliff',eaten:'cliff',rise:'doors',alive:'doors'};
+  gs.addEventListener('click',e=>{const t=e.target.closest('[data-to],[data-back]');if(!t)return;if(t.dataset.to)return run(t.dataset.to);
+    const id=PARENT[now];cur.pause();now=id;pano.hidden=true;end.hidden=true;gs.classList.remove('ended');cur=make(id);for(const o of Object.values(el))if(o.className==='gv')o.hidden=o!==cur;cur.muted=muted;
+    const jump=()=>{cur.currentTime=Math.max(0,cur.duration-.06);stop()};cur.readyState?jump():cur.addEventListener('loadedmetadata',jump,{once:true})});
+  big.onclick=()=>{if(!now)run('start');else cur.play().catch(()=>{})};
+  b('play').onclick=()=>cur.paused?cur.play().catch(()=>{}):cur.pause();
+  b('skip').onclick=()=>{const v=cur;const go=()=>{v.pause();v.currentTime=Math.max(0,v.duration-.06);stop()};v.readyState?go():v.addEventListener('loadedmetadata',go,{once:true})};
+  b('mute').onclick=()=>{muted=!muted;if(cur)cur.muted=muted;b('mute').textContent=muted?'Sound on':'Sound off'};
+  if(!document.fullscreenEnabled)b('full').hidden=true;b('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():f.requestFullscreen().catch(()=>{b('full').hidden=true});
+  f.halt=()=>{if(cur&&!cur.paused)cur.pause()};f.side=n=>{if(pick.hidden)return false;pick.querySelectorAll('button')[n]?.click();return true};
+  const gio=new IntersectionObserver(l=>{if(!l[0].isIntersecting)f.halt()});gio.observe(f)}};
+addEventListener('keydown',e=>{const n={ArrowLeft:0,ArrowRight:1}[e.key];if(n===undefined||$('lb').open)return;for(const g of document.querySelectorAll('.game')){const t=g.getBoundingClientRect();if(t.height&&t.top<innerHeight*.6&&t.bottom>innerHeight*.4&&g.side?.(n)){e.preventDefault();break}}});
+const films=()=>{cine();game();for(const v of document.querySelectorAll('video[loop]:not([data-on])')){v.dataset.on=1;if(matchMedia('(prefers-reduced-motion:reduce)').matches){v.controls=true;continue}vo.observe(v)}for(const c of document.querySelectorAll('.pano:not([hidden]) canvas:not([data-on])'))look(c)};
+films();
+addEventListener('hashchange',()=>{if($('lb').open)$('lb').close();route();films()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&inCase)location.hash='all'});
+
+$('copy').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText('lilgreeeenn@gmail.com');b.textContent='Copied'}catch{b.textContent='Select the address above to copy'}setTimeout(()=>b.textContent='Copy email',2000)};
+
+/* the fogged window */
+const cv=$('fog'),ctx=cv.getContext('2d'),art=$('behind'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const mk=()=>document.createElement('canvas');
+const frost=mk(),name=mk(),wipe=mk();
+const scenes=[['sleeping','sleeping-beauty'],['sky','running-life'],['high','high'],['shadow','shadow-ball'],['dusty','dusty-memories'],['1','living-in-internet-world']];
+let W=0,H=0,D=1,at=0,drips=[],last=null,live=false,busy=false,idle=0,tick=0;
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const fit=(c)=>{c.width=W;c.height=H};
+function makeFrost(){
+  fit(frost);const f=frost.getContext('2d');
+  // cover-fit copy of the art, shrunk and enlarged for a cheap soft blur
+  const s=mk();s.width=28;s.height=Math.max(8,Math.round(28*H/W));const x=s.getContext('2d');
+  const k=Math.max(s.width/art.naturalWidth,s.height/art.naturalHeight),w=art.naturalWidth*k,h=art.naturalHeight*k;
+  x.imageSmoothingQuality='high';x.drawImage(art,(s.width-w)/2,(s.height-h)/2,w,h);
+  f.imageSmoothingEnabled=true;f.imageSmoothingQuality='high';f.drawImage(s,0,0,W,H);
+  const g=f.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(236,237,250,.84)');g.addColorStop(.6,'rgba(226,229,248,.76)');g.addColorStop(1,'rgba(238,239,251,.88)');
+  f.fillStyle=g;f.fillRect(0,0,W,H);
+  for(let i=0;i<W*H/(900*D*D);i++){const r=rnd(.5,1.9)*D,a=rnd(0,W),b=rnd(0,H);
+    f.fillStyle='rgba(60,56,140,.13)';f.beginPath();f.arc(a,b+r*.35,r,0,7);f.fill();
+    f.fillStyle='rgba(255,255,255,.6)';f.beginPath();f.arc(a-r*.2,b-r*.25,r*.62,0,7);f.fill()}
+}
+function makeName(){
+  fit(name);const n=name.getContext('2d');
+  const F=s=>`800 ${s}px "Shantell Sans","Marker Felt","Comic Sans MS",cursive`;
+  n.font=F(100);const w=Math.max(n.measureText('Xuanyi').width,n.measureText('Wang').width);
+  const pad=Math.max(W*.05,20*D),s=Math.min((W-pad*2)/w*96,H*.325);
+  n.font=F(s);n.lineJoin=n.lineCap='round';n.lineWidth=s*.035;n.fillStyle=n.strokeStyle='#000';
+  const y0=H*(W>H?.42:.36);
+  [['Xuanyi',pad,y0],['Wang',pad+(W>H?s*.72:0),y0+s*.88]].forEach(([t,x,y])=>{n.fillText(t,x,y);n.strokeText(t,x,y)});
+  drips=[];
+  const d=n.getImageData(0,0,W,H).data;
+  for(let i=0;i<900&&drips.length<(W>H?13:8);i++){const x=Math.round(rnd(pad,Math.min(W-2,pad+s*3.9)));
+    for(let y=H-1;y>H*.1;y-=3)if(d[(y*W+x)*4+3]>200){if(drips.every(q=>Math.abs(q.x-x)>s*.14))drips.push(drop(x,y-4*D,rnd(.05,.22)*H));break}}
+}
+const drop=(x,y,len)=>({x,o:x,s:y,y,to:Math.max(y,Math.min(H*rnd(W>H?.68:.6,W>H?.82:.72),y+len)),r:rnd(1.6,3.1)*D,v:rnd(.35,1.1)*D,w:Math.random()*400|0});
+function rub(c,x0,y0,x1,y1,r){c.globalCompositeOperation='source-over';c.strokeStyle='#000';c.lineCap='round';c.lineWidth=r;c.beginPath();c.moveTo(x0,y0);c.lineTo(x1+.01,y1);c.stroke()}
+const swipe=(a,b,c,r,on=wipe)=>{const g=on.getContext('2d');g.globalCompositeOperation='source-over';g.lineCap=g.lineJoin='round';
+  {g.strokeStyle='#000';g.lineWidth=r;g.beginPath();g.moveTo((a[0]+b[0])/2,(a[1]+b[1])/2);g.quadraticCurveTo(b[0],b[1],(b[0]+c[0])/2,(b[1]+c[1])/2);g.stroke()}};
+const HOLD=420,FADE=150;
+function flow(q){const n=name.getContext('2d');if(q.w>0){q.w--;return true}if(q.y>=q.to)return false;
+  const y=Math.min(q.to,q.y+q.v*rnd(.4,1.6)),x=q.o+Math.sin(y*.035/D+q.o)*1.3*D;rub(n,q.x,q.y,x,y,q.r*1.5);q.x=x;q.y=y;return true}
+function paint(){
+  ctx.globalCompositeOperation='source-over';ctx.clearRect(0,0,W,H);ctx.drawImage(frost,0,0);
+  ctx.globalCompositeOperation='destination-out';ctx.drawImage(name,0,0);ctx.drawImage(wipe,0,0);
+  const tips=drips.filter(q=>q.w<=0&&q.y>q.s+q.r*5);
+  const tear=(q,g)=>{const w=q.r*g,y=q.y;ctx.beginPath();ctx.moveTo(q.x,y-w*3.4);ctx.bezierCurveTo(q.x+w*.35,y-w*1.7,q.x+w,y-w,q.x+w,y);ctx.arc(q.x,y,w,0,Math.PI);ctx.bezierCurveTo(q.x-w,y-w,q.x-w*.35,y-w*1.7,q.x,y-w*3.4);ctx.fill()};
+  ctx.globalCompositeOperation='source-atop';ctx.fillStyle='rgba(40,34,110,.16)';for(const q of tips)tear(q,2.15);
+  ctx.globalCompositeOperation='destination-out';ctx.fillStyle='#000';for(const q of tips)tear(q,1.65);
+  // cleared glass sits a little darker, so the writing always reads
+  ctx.globalCompositeOperation='destination-over';ctx.fillStyle='rgba(23,16,92,.26)';ctx.fillRect(0,0,W,H);
+}
+function frame(){
+  tick++;let moving=false;for(const q of drips)moving=flow(q)||moving;
+  if(idle>0){idle--;if(idle<FADE&&idle%3===0){const c=wipe.getContext('2d');c.globalCompositeOperation='destination-out';c.fillStyle='rgba(0,0,0,.075)';c.fillRect(0,0,W,H);if(!idle)c.clearRect(0,0,W,H)}}
+  paint();
+  if(live&&(moving||idle>0))requestAnimationFrame(frame);else busy=false;
+}
+const wake=()=>{if(!busy&&live){busy=true;requestAnimationFrame(frame)}};
+function build(){
+  const b=cv.getBoundingClientRect();if(!b.width||!art.naturalWidth)return;
+  D=Math.min(devicePixelRatio||1,1.5);W=cv.width=Math.round(b.width*D);H=cv.height=Math.round(b.height*D);
+  fit(wipe);makeFrost();makeName();
+  if(calm){for(const q of drips){q.w=0;while(flow(q));}}
+  paint();wake();
+}
+let prev=null;
+const touchGlass=(x,y,r)=>{
+  if(last&&Math.hypot(x-last[0],y-last[1])<W*.4){swipe(prev||last,last,[x,y],r);
+    if(Math.random()<.03&&drips.length<30)drips.push(drop(x+rnd(-r,r)*.3,y+r*.4,rnd(.06,.26)*H));idle=HOLD;if(calm)paint();else wake()}
+  prev=last;last=[x,y]};
+cv.addEventListener('pointermove',e=>{if(!W)return;const b=cv.getBoundingClientRect();
+  for(const p of e.getCoalescedEvents?.().length?e.getCoalescedEvents():[e])touchGlass((p.clientX-b.left)*D,(p.clientY-b.top)*D,(e.pointerType==='touch'?52:84)*D)});
+for(const t of['pointerleave','pointerup','pointercancel'])cv.addEventListener(t,()=>last=prev=null);
+$('next').onclick=()=>{at=(at+1)%scenes.length;const p=P.find(p=>p.s===scenes[at][1]);
+  art.onload=()=>{idle=0;build()};art.src=`img/${scenes[at][0]}.webp`;$('which').href='#'+p.s;$('which').textContent='Behind the glass: '+p.t};
+let lw=0,lh=0;
+const ro=new ResizeObserver(()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||(w===lw&&Math.abs(h-lh)<90))return;lw=w;lh=h;build()});
+const io=new IntersectionObserver(x=>{live=x[0].isIntersecting;if(live)wake()});
+const start=()=>{ro.observe(cv);io.observe(cv)};
+const imgReady=art.complete?Promise.resolve():new Promise(r=>{art.onload=art.onerror=r});
+Promise.all([imgReady,Promise.race([document.fonts.load('800 100px "Shantell Sans"','Xuanyi Wang'),new Promise(r=>setTimeout(r,2500))]).catch(()=>{})]).then(start);
+route();films();
+}
+</script>
 </body>
-
 </html>
