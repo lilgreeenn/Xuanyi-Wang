@@ -124,10 +124,9 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 #idx summary::-webkit-details-marker{display:none}
 #idx summary h3{font:900 clamp(32px,4.6vw,62px)/1 "Londrina Solid",Impact,sans-serif;padding-bottom:clamp(16px,2vw,24px)}
 #idx summary>span{padding-bottom:clamp(19px,2.6vw,32px);color:var(--soft);font-weight:600}
-#idx summary i{display:flex;align-items:flex-end;gap:14px;margin-left:auto;height:100%;padding-right:6px}
-#idx summary img{height:82%;width:auto;max-width:130px;object-fit:contain;object-position:50% 100%;transform:translateY(16%);transition:transform .35s cubic-bezier(.2,.9,.2,1.2)}
-#idx summary .ph{width:clamp(58px,7vw,96px);object-fit:cover;object-position:50% 25%}
-#idx summary:hover img,#idx [open] summary img{transform:none}
+#idx summary i{display:flex;align-items:center;gap:14px;margin-left:auto;height:100%;padding-right:6px}
+#idx summary img{flex:none;width:clamp(54px,7vw,92px);height:clamp(54px,7vw,92px);object-fit:contain}
+#idx summary .ph{object-fit:cover;object-position:var(--o,50%) 25%}
 #idx summary::after{content:"";flex:none;width:18px;height:18px;margin-bottom:clamp(20px,2.8vw,34px);background:linear-gradient(var(--ink),var(--ink)) 50%/100% 3px no-repeat,linear-gradient(var(--ink),var(--ink)) 50%/3px 100% no-repeat}
 #idx [open] summary::after{background-size:100% 3px,0 0}
 #idx summary:hover h3{color:var(--act)}#idx summary:focus-visible{outline:0}#idx summary:focus-visible h3{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:6px}
@@ -137,7 +136,7 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 .tiles .c img{width:84%;height:84%;object-fit:contain;transition:transform .35s}.tiles .p img{width:100%;height:100%;object-fit:cover;object-position:var(--o,50%) 50%;transition:transform .35s}.tiles a:hover .p img{transform:scale(1.04)}
 .tiles a:hover .c img{transform:scale(1.06) rotate(-1.5deg)}.tiles a:hover{color:var(--act)}
 .tiles small{display:block;font-size:15px;font-weight:400;color:var(--soft)}
-@media(max-width:600px){#idx summary i img:nth-child(n+2){display:none}#idx summary img{max-width:70px}#idx summary h3{font-size:27px;white-space:nowrap}#idx summary{gap:10px}#idx summary>span{display:none}}
+@media(max-width:600px){#idx summary i img:nth-child(n+2){display:none}#idx summary h3{font-size:27px;white-space:nowrap}#idx summary{gap:10px}#idx summary>span{display:none}}
 </style>
 <section id="all" class="wrap">
   <h2>All the work</h2>
@@ -216,23 +215,24 @@ footer div{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-betwe
 .part .full{grid-column:1/-1;width:100%;margin:12px 0 0}.part figure{margin-top:28px;background:var(--g);padding:clamp(18px,4vw,56px)}.part figure img{margin:auto;max-height:70vh;width:auto}
 .steps{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 .steps li{background:var(--g);color:var(--t);padding:12px 18px;font-weight:600}
-.more{columns:2;column-gap:16px;padding-bottom:70px}.more img{width:100%;margin-bottom:16px;break-inside:avoid}.more button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;margin-bottom:16px;break-inside:avoid}.more button img{margin:0}.odd button:first-child{column-span:all}
+.more{columns:2;column-gap:16px;padding-bottom:70px}.more video{display:block;width:100%;height:auto;aspect-ratio:16/9}.more img{width:100%;margin-bottom:16px;break-inside:avoid}.more button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;margin-bottom:16px;break-inside:avoid}.more button img{margin:0}.odd button:first-child{column-span:all}
 .more.read{columns:1;max-width:1180px;margin-inline:auto}.more.read button{margin-bottom:10px}.hint{display:none}
 @media(max-width:700px){.read .sp{overflow-x:auto}.read .sp img{width:200%;max-width:none}.hint{display:block;color:var(--soft);padding-bottom:12px}}
 #lb{border:0;padding:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#0b0b10;color:#fff}#lb::backdrop{background:#0b0b10}
-#lb img{width:100%;height:100%;object-fit:contain;touch-action:pinch-zoom}
+#lb [hidden]{display:none}#lb img,#lb video{width:100%;height:100%;object-fit:contain;touch-action:pinch-zoom}
 #lb button{position:absolute;background:#0b0b10cc;color:#fff;border:0;border-radius:99px;min-width:48px;min-height:48px;padding:0 18px;font-weight:600}#lbx{top:14px;right:14px}#lbp{left:14px;bottom:14px}#lbn{right:14px;bottom:14px}
 @media(max-width:700px){.more{columns:1}}
-.nextup{display:block;background:var(--g);color:var(--t);text-decoration:none;padding-block:clamp(36px,6vw,80px)}
-.nextup{position:relative;overflow:hidden;font-weight:600}.nextup h2{font-size:clamp(48px,8vw,120px)}.nextup img{position:absolute;right:5vw;bottom:0;height:88%;width:auto;max-width:34%;object-fit:contain;object-position:50% 100%}.nextup h2{position:relative;z-index:1}
-@media(max-width:700px){.nextup h2{max-width:62%}.nextup img{max-width:32%;right:12px}}
+.foot{display:flex;align-items:center;gap:clamp(20px,3vw,48px);background:var(--g);color:var(--t);overflow:hidden}
+.nextup{position:relative;flex:1;min-width:0;padding-block:clamp(36px,6vw,80px);color:inherit;text-decoration:none;font-weight:600}.nextup h2{position:relative;z-index:1;font-size:clamp(48px,8vw,120px)}.nextup img{position:absolute;right:0;bottom:0;height:88%;width:auto;max-width:38%;object-fit:contain;object-position:50% 100%}
+@media(max-width:700px){.foot{display:block}.nextup{display:block}.nextup h2{max-width:62%}.nextup img{max-width:34%}}
 /* ways out at the foot of every project */
-.ends{display:flex;flex-wrap:wrap;gap:12px;background:#17102e;padding-block:30px}.ends a{color:#fff;border:2px solid #fff;border-radius:99px;padding:12px 24px;font-weight:600;text-decoration:none}.ends a:first-child{background:#fff;color:#17102e}.ends a:hover{background:#b9f04a;border-color:#b9f04a;color:#17102e}
+.ends{flex:none;display:flex;flex-wrap:wrap;gap:12px;position:relative;z-index:1}.ends a{color:var(--t);border:2px solid var(--t);border-radius:99px;padding:12px 24px;font-weight:600;text-decoration:none}.ends a:first-child,.ends a:hover{background:var(--t);color:var(--g)}.ends a:first-child:hover{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:1000px) and (min-width:701px){.ends{flex-direction:column;text-align:center}}@media(max-width:700px){.ends{padding-bottom:36px}}
 .play{background:var(--g);padding-bottom:clamp(20px,4vw,56px)}.play iframe{display:block;border:0;width:min(100%,155svh);margin-inline:auto;aspect-ratio:16/9;background:#0b0b0b}.top:has(+.play){min-height:0}@media(max-width:760px){.play{padding-inline:0;padding-bottom:0}}
 @media(max-width:800px){.part{grid-template-columns:minmax(0,1fr)}}
 </style>
 <article id="case" tabindex="-1" hidden></article>
-<dialog id="lb" aria-label="Picture viewer"><img id="lbi" alt=""><button id="lbx" type="button">Close</button><button id="lbp" type="button">Previous</button><button id="lbn" type="button">Next</button></dialog>
+<dialog id="lb" aria-label="Picture viewer"><img id="lbi" alt=""><video id="lbv" muted loop playsinline hidden></video><button id="lbx" type="button">Close</button><button id="lbp" type="button">Previous</button><button id="lbn" type="button">Next</button></dialog>
 
 <script>
 {
@@ -278,7 +278,7 @@ const P=[
  b:[['Point A to point B','<p>Our bodies are in the city while our attention is trapped in our devices. The subway makes it worse: a closed passage from A to B. CityQuest asks whether technology can pull attention back to reality and make movement a way to engage with the city.</p>'],
  ['A commute that is a treasure hunt','<ul class="steps"><li>Find the sticker</li><li>Tap it</li><li>Unlock the station</li><li>Keep collecting</li></ul><p>We compared other ways in, such as GPS and QR codes, and settled on an NFC tap. Each tap unlocks an illustrated icon for that station.</p>','stations','Station icons'],
  ['The app','<p>Train and station information, subway facts, a progress tracker, saved data and double-scan prevention, with haptics, sound and animation on every unlock.</p>','phones','Progress, achievements, station, collection and scan screens']]},
-{s:'layoff-survive',game:1,n:'1400 1401 1402 1403 1404 1405 1406 1407 1408 1409'.split(' '),t:'Layoff! Survive!',m:'stage',p:'1402',d:'May 2024',g:'#17102e',k:'#b9f04a',
+{s:'layoff-survive',game:1,n:'v:lg-type v:lg-eyes v:lg-title v:lg-walk v:lg-hr v:lg-talk v:lg-hands v:lg-ride v:lg-fight v:lg-climb v:lg-ladder v:lg-cinema'.split(' '),t:'Layoff! Survive!',m:'stage',p:'1402',d:'May 2024',g:'#17102e',k:'#b9f04a',
  l:'The company is hosting a survival game. Only the survivors keep their jobs.',mk:'2D animation, interactive video, VR for Apple Vision Pro',
  b:[['Where it came from','<p>It started with the contrast between “weight loss” and “layoffs”. I narrowed it to layoffs and made them a game: the company cuts staff by making them compete.</p><p>The employees are company archetypes. The veteran, 43, has given twenty years. The striver, 25, works twelve hours a day. The complainer, 29, never stops complaining. Whatever strategy they choose, the system consumes them all as a resource.</p>'],
  ['You choose for him','<p>The protagonist, A, is an employee picked to take part. He must make choices through three brutal levels: land, sea and tower. Your choices decide how it ends for him. There are four endings.</p><p>If you are very lucky, you get to watch other people play the survival game from a seat in a VR movie theater.</p>']]},
@@ -332,7 +332,7 @@ $('work').innerHTML=['humid-season','layoff-survive','dusty-memories','kberkill'
 const drawers=[['Games','humid-season kberkill shadow-ball dream'],['Film and animation','dusty-memories layoff-survive keep-maddy-tucked-away running-life'],['Apps, web and AR','cityquest music-diary musikaj astrocaria'],['Comics and illustration','young-wild-and-free dusty-memories-comic high sleeping-beauty'],['Fashion','living-in-internet-world pure back-to-the-old-town red upcycle-high-fashion bride run abandon-garden'],['Print','print-studio'],['Small experiments','gululubot hand-painted']];
 // newest first; work in development leads, a bare year counts as the end of that year
 const when=p=>/develop/.test(p.d)?1e6:+p.d.slice(-4)*12+(+new Date(p.d.slice(0,-5)+' 1, 2000').getMonth()||(/^\d/.test(p.d)?11:0));
-$('idx').innerHTML=drawers.map(([t,l])=>{const a=l.split(' ').map(by).sort((x,y)=>when(y)-when(x));return `<details name="idx"><summary><h3>${t}</h3><span>${a.length}</span><i aria-hidden="true">${a.slice(0,3).map(p=>p.i?`<img src="cut/${p.i}.webp" alt="" loading="lazy">`:`<img class="ph" src="img/${p.p}.webp" alt="" loading="lazy">`).join('')}</i></summary><div class="tiles">${a.map(p=>`<a href="#${p.s}" style="--g:${p.g}${p.o?`;--o:${p.o}`:''}"><figure class="${p.i&&!p.q?'c':'p'}">${p.q?`<img src="img/${p.q}.webp" alt="${p.t}" loading="lazy">`:pic(p,1)}</figure>${p.t}<small>${p.d.slice(-4)}</small></a>`).join('')}</div></details>`}).join('');
+$('idx').innerHTML=drawers.map(([t,l])=>{const a=l.split(' ').map(by).sort((x,y)=>when(y)-when(x));return `<details name="idx"><summary><h3>${t}</h3><span>${a.length}</span><i aria-hidden="true">${a.slice(0,3).map(p=>p.i&&!p.q?`<img src="cut/${p.i}.webp" alt="" loading="lazy">`:`<img class="ph"${p.o?` style="--o:${p.o}"`:''} src="img/${p.q||p.p}.webp" alt="" loading="lazy">`).join('')}</i></summary><div class="tiles">${a.map(p=>`<a href="#${p.s}" style="--g:${p.g}${p.o?`;--o:${p.o}`:''}"><figure class="${p.i&&!p.q?'c':'p'}">${p.q?`<img src="img/${p.q}.webp" alt="${p.t}" loading="lazy">`:pic(p,1)}</figure>${p.t}<small>${p.d.slice(-4)}</small></a>`).join('')}</div></details>`}).join('');
 
 $('jobs').innerHTML=[
 ['Jul 2025 to now','Tattoo artist, NYC licensed','Self-employed, New York and Shenzhen','Turns clients’ personal stories into custom designs, from first interview to finished tattoo.'],
@@ -359,16 +359,16 @@ const route=()=>{
   ${p.s==='dusty-memories'?film360():p.s==='keep-maddy-tucked-away'?showFilm():p.s==='dream'?'<section class="play wrap" style="--g:#96705f"><iframe src="dream/index.html" title="Dreams, the game" allow="fullscreen; autoplay" loading="lazy"></iframe></section>':''}<div class="wrap"><dl class="facts">${f.map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('')}</dl>
   ${p.a?`<div class="go">${p.a.map(x=>`<a href="${x[1]}"${x[1][0]==='#'?'':' target="_blank" rel="noopener"'}>${x[0]}</a>`).join('')}</div>`:''}
   ${p.h?`<section class="part" style="${col(p)}"><img class="full" style="margin-top:0" src="img/${p.h}.webp" alt="Two girls in front of a cracked mirror"></section>`:''}${(p.b||(p.x?[['About',p.x]]:[])).map(b=>`<section class="part" style="${col(p)}"><h2>${b[0]}</h2><div>${b[1]}${b[2]&&!b[4]?`<figure><img src="cut/${b[2]}.webp" alt="${b[3]}" loading="lazy"></figure>`:''}</div>${b[4]?`<img class="full" src="img/${b[2]}.webp" alt="${b[3]}" loading="lazy">`:''}</section>`).join('')}
-  ${p.read?'<p class="hint">Slide each spread sideways to read the right-hand page.</p>':''}${p.n?`<div class="more${p.read?' read':p.n.length%2?' odd':''}">${p.n.map((o,k)=>`<button type="button"${p.read&&!['1107','1023'].includes(o)?' class="sp"':''} data-k="${k}"><img src="img/${o}.webp" alt="${p.t}, picture ${k+1} of ${p.n.length}" loading="lazy"></button>`).join('')}</div>`:''}</div>
-  <a class="nextup wrap" href="#${q.s}" style="${col(q)}"><p>Next</p><h2>${q.t}</h2>${q.i?pic(q,1):''}</a>
-  <nav class="ends wrap" aria-label="Leave this project"><a href="#top">Back to the window</a><a href="#all">All the work</a></nav>`;
+  ${p.read?'<p class="hint">Slide each spread sideways to read the right-hand page.</p>':''}${p.n?`<div class="more${p.read?' read':p.n.length%2?' odd':''}">${p.n.map((o,k)=>`<button type="button"${p.read&&!['1107','1023'].includes(o)?' class="sp"':''} data-k="${k}">${o[1]===':'?`<video src="vid/${o.slice(2)}.mp4" poster="img/${o.slice(2)}.jpg" width="960" height="540" muted loop playsinline preload="none" aria-label="${p.t}, moving picture ${k+1} of ${p.n.length}"></video>`:`<img src="img/${o}.webp" alt="${p.t}, picture ${k+1} of ${p.n.length}" loading="lazy">`}</button>`).join('')}</div>`:''}</div>
+  <div class="foot wrap" style="${col(q)}"><a class="nextup" href="#${q.s}"><p>Next</p><h2>${q.t}</h2>${q.i?pic(q,1):''}</a>
+  <nav class="ends" aria-label="Leave this project"><a href="#top">Back to the window</a><a href="#all">All the work</a></nav></div>`;
   c.className=p.lead?'night':'';c.hidden=false;$('home').hidden=true;document.title=p.t+', Xuanyi Wang';scrollTo({top:0,behavior:'instant'});c.focus({preventScroll:true});
 };
 /* full-screen viewer for galleries */
 let set=[],cur=0;
-const show=k=>{cur=(k+set.length)%set.length;$('lbi').src=set[cur].src;$('lbi').alt=set[cur].alt};
-$('case').addEventListener('click',e=>{const b=e.target.closest('.more button');if(!b)return;set=[...b.parentNode.querySelectorAll('img')];show(+b.dataset.k);$('lb').showModal()});
-$('lbx').onclick=()=>$('lb').close();$('lbp').onclick=()=>show(cur-1);$('lbn').onclick=()=>show(cur+1);
+const show=k=>{cur=(k+set.length)%set.length;const e=set[cur],v=$('lbv'),m=e.tagName==='VIDEO';v.hidden=!m;$('lbi').hidden=m;if(m){v.src=e.src;v.setAttribute('aria-label',e.getAttribute('aria-label'));v.play().catch(()=>{})}else{v.pause();$('lbi').src=e.src;$('lbi').alt=e.alt}};
+$('case').addEventListener('click',e=>{const b=e.target.closest('.more button');if(!b)return;set=[...b.parentNode.querySelectorAll('img,video')];show(+b.dataset.k);$('lb').showModal()});
+$('lbx').onclick=()=>$('lb').close();$('lb').addEventListener('close',()=>$('lbv').pause());$('lbp').onclick=()=>show(cur-1);$('lbn').onclick=()=>show(cur+1);
 $('lb').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
 $('lb').addEventListener('click',e=>{if(e.target===$('lb'))$('lb').close()});
 /* 360 viewer: one full-screen triangle, the drawing sampled by view direction */
