@@ -228,7 +228,7 @@ footer div{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-betwe
 @media(max-width:700px){.nextup h2{max-width:62%}.nextup img{max-width:32%;right:12px}}
 /* ways out at the foot of every project */
 .ends{display:flex;flex-wrap:wrap;gap:12px;background:#17102e;padding-block:30px}.ends a{color:#fff;border:2px solid #fff;border-radius:99px;padding:12px 24px;font-weight:600;text-decoration:none}.ends a:first-child{background:#fff;color:#17102e}.ends a:hover{background:#b9f04a;border-color:#b9f04a;color:#17102e}
-.play{background:#0b0b0b;display:grid;justify-content:center}.play iframe{display:block;border:0;width:min(100vw,1400px,150svh);max-width:100%;aspect-ratio:16/9}
+.play{background:var(--g);padding-bottom:clamp(20px,4vw,56px)}.play iframe{display:block;border:0;width:min(100%,155svh);margin-inline:auto;aspect-ratio:16/9;background:#0b0b0b}.top:has(+.play){min-height:0}@media(max-width:760px){.play{padding-inline:0;padding-bottom:0}}
 @media(max-width:800px){.part{grid-template-columns:minmax(0,1fr)}}
 </style>
 <article id="case" tabindex="-1" hidden></article>
@@ -239,7 +239,7 @@ footer div{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-betwe
 const $=i=>document.getElementById(i);
 // s slug, t title, i cut-out in cut/ (or p: full picture in img/), g ground, k text colour, l one line, v layout tweaks, n stills in img/
 const P=[
-{s:'humid-season',h:'hnt-mirror',o:'25%',lead:1,n:'hnt-sink hnt-class hnt-sofa hnt-stairs hnt-work hnt-home hnt-phone'.split(' '),t:'Humid Season',p:'hnt',d:'In development, 2026',g:'#1c3350',k:'#e9f4fb',
+{s:'humid-season',o:'100%',h:'hnt-mirror',o:'25%',lead:1,n:'hnt-sink hnt-class hnt-sofa hnt-stairs hnt-work hnt-home hnt-phone'.split(' '),t:'Humid Season',p:'hnt',d:'In development, 2026',g:'#1c3350',k:'#e9f4fb',
  l:'A psychological horror game about a mother, a daughter and a home where the walls sweat.',mk:'Unity 6, Blender, 2D illustration',ro:'Solo developer: story, design, art, code',
  b:[['April 2013, southern China','<p>回南天 is the stretch of spring when warm, wet air comes back and everything indoors starts to drip. Walls sweat, mirrors fog, nothing dries.</p><p>Humid Season is a first-person narrative game set in those days, during gaokao season. You are a daughter at home, and home is where something is wrong.</p>','hnt-door','A girl in school uniform crouches by the front door',1],
  ['Mom’s schedule is the rulebook','<p>The horror runs on household rules. There is a timetable for the day, and breaking it has consequences. You can be a good kid. You can also open the door.</p>','hnt-peep','A girl seen through the peephole, looking back',1],
@@ -253,7 +253,7 @@ const P=[
  ['What each medium does','<p><b>The comic</b> shows the institution and the protagonist’s point of view. <b>The animation</b>, in 2D and VR, goes into the characters’ emotions and the story’s origins. <b>The website</b> poses as an official archive, documenting the world and its erased histories.</p>',0],
  ['Drawing a room you can stand in','<p>I wanted a hand-drawn film you could be inside, seen from a hovering camera. So I modeled the room and characters in 3D, animated them, and rendered each frame as a 360-degree image. Then I redrew every frame by hand. That was the hardest part, and it is why it still feels drawn.</p><ul class="steps"><li>Model in 3D</li><li>Animate</li><li>Render in 360</li><li>Redraw every frame</li><li>Watch in Apple Vision Pro</li></ul>'],
  ['From spectator to participant','<ul class="steps"><li>Flat: comic</li><li>Timed: animation</li><li>Immersive: VR</li><li>Archived: website</li></ul>']]},
-{s:'kberkill',snd:0,full:1,vid:1,n:'2006 2007'.split(' '),t:'KberKill',i:'kgirl',d:'May 2025',g:'#ffd3ec',k:'#3a1a7c',v:'--r:51vw;--h:66%;--w:22%',
+{s:'kberkill',q:'kber-tile',snd:0,full:1,vid:1,n:'2006 2007'.split(' '),t:'KberKill',i:'kgirl',d:'May 2025',g:'#ffd3ec',k:'#3a1a7c',v:'--r:51vw;--h:66%;--w:22%',
  l:'A candy-coloured VR murder puzzle. It looks beautiful and is uncomfortable inside.',mk:'Unity, Xcode, Blender, for Apple Vision Pro',ro:'Game designer, 3D modeler, developer',tm:'5 people, with Mere Cui, Duoduo Lui, Jade Zhang and Jessica Zhu',
  a:[['Watch the full demo','https://vimeo.com/1086496618']],
  b:[['You wake up in a white room','<p>A television gives you instructions. A slot machine assigns your mission. You walk the room in a headset, reason out who the target is, find the right items and unlock different endings.</p><ul class="steps"><li>Wake up</li><li>Play the slot machine</li><li>Confirm the target</li><li>Explore for weapons</li><li>Execute</li></ul>'],
@@ -355,8 +355,8 @@ const route=()=>{
   if(!inCase)back=scrollY;inCase=true;
   const p=P[n],q=P[(n+1)%P.length];
   const f=[['Made with',p.mk],['Date',p.d],['Role',p.ro],['Team',p.tm]].filter(x=>x[1]);
-  c.innerHTML=`<header class="top wrap${p.lead?' lead':p.m?' '+p.m+'s':p.i?'':' p'}" style="${col(p)}"><nav><a href="#all" data-back>Back</a></nav><div><h1>${p.t}</h1><p>${p.l}</p></div>${vis(p)}</header>
-  ${p.s==='dusty-memories'?film360():p.s==='keep-maddy-tucked-away'?showFilm():p.s==='dream'?'<section class="play"><iframe src="dream/index.html" title="Dreams, the game" allow="fullscreen; autoplay" loading="lazy"></iframe></section>':''}<div class="wrap"><dl class="facts">${f.map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('')}</dl>
+  c.innerHTML=`<header class="top wrap${p.lead?' lead':p.m?' '+p.m+'s':p.i?'':' p'}" style="${col(p)}"><nav><a href="#all" data-back>Back</a></nav><div><h1>${p.t}</h1><p>${p.l}</p></div>${p.s==='dream'?'':vis(p)}</header>
+  ${p.s==='dusty-memories'?film360():p.s==='keep-maddy-tucked-away'?showFilm():p.s==='dream'?'<section class="play wrap" style="--g:#96705f"><iframe src="dream/index.html" title="Dreams, the game" allow="fullscreen; autoplay" loading="lazy"></iframe></section>':''}<div class="wrap"><dl class="facts">${f.map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('')}</dl>
   ${p.a?`<div class="go">${p.a.map(x=>`<a href="${x[1]}"${x[1][0]==='#'?'':' target="_blank" rel="noopener"'}>${x[0]}</a>`).join('')}</div>`:''}
   ${p.h?`<section class="part" style="${col(p)}"><img class="full" style="margin-top:0" src="img/${p.h}.webp" alt="Two girls in front of a cracked mirror"></section>`:''}${(p.b||(p.x?[['About',p.x]]:[])).map(b=>`<section class="part" style="${col(p)}"><h2>${b[0]}</h2><div>${b[1]}${b[2]&&!b[4]?`<figure><img src="cut/${b[2]}.webp" alt="${b[3]}" loading="lazy"></figure>`:''}</div>${b[4]?`<img class="full" src="img/${b[2]}.webp" alt="${b[3]}" loading="lazy">`:''}</section>`).join('')}
   ${p.read?'<p class="hint">Slide each spread sideways to read the right-hand page.</p>':''}${p.n?`<div class="more${p.read?' read':p.n.length%2?' odd':''}">${p.n.map((o,k)=>`<button type="button"${p.read&&!['1107','1023'].includes(o)?' class="sp"':''} data-k="${k}"><img src="img/${o}.webp" alt="${p.t}, picture ${k+1} of ${p.n.length}" loading="lazy"></button>`).join('')}</div>`:''}</div>
