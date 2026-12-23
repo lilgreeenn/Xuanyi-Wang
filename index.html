@@ -352,10 +352,10 @@ const route=()=>{
   if(!inCase)back=scrollY;inCase=true;
   const p=P[n],q=P[(n+1)%P.length];
   const f=[['Made with',p.mk],['Date',p.d],['Role',p.ro],['Team',p.tm]].filter(x=>x[1]);
-  c.innerHTML=`<header class="top wrap${p.lead?' lead':p.m?' '+p.m+'s':p.i?'':' p'}" style="${col(p)}"><nav><a href="#all" data-back>Back</a></nav><div><h1>${p.t}</h1><p>${p.l}</p></div>${p.h?`<img src="img/${p.h}.webp" alt="Two girls in front of a cracked mirror">`:vis(p)}</header>
+  c.innerHTML=`<header class="top wrap${p.lead?' lead':p.m?' '+p.m+'s':p.i?'':' p'}" style="${col(p)}"><nav><a href="#all" data-back>Back</a></nav><div><h1>${p.t}</h1><p>${p.l}</p></div>${vis(p)}</header>
   ${p.s==='dusty-memories'?film360():p.s==='keep-maddy-tucked-away'?showFilm():''}<div class="wrap"><dl class="facts">${f.map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('')}</dl>
   ${p.a?`<div class="go">${p.a.map(x=>`<a href="${x[1]}"${x[1][0]==='#'?'':' target="_blank" rel="noopener"'}>${x[0]}</a>`).join('')}</div>`:''}
-  ${(p.b||(p.x?[['About',p.x]]:[])).map(b=>`<section class="part" style="${col(p)}"><h2>${b[0]}</h2><div>${b[1]}${b[2]&&!b[4]?`<figure><img src="cut/${b[2]}.webp" alt="${b[3]}" loading="lazy"></figure>`:''}</div>${b[4]?`<img class="full" src="img/${b[2]}.webp" alt="${b[3]}" loading="lazy">`:''}</section>`).join('')}
+  ${p.h?`<section class="part" style="${col(p)}"><img class="full" style="margin-top:0" src="img/${p.h}.webp" alt="Two girls in front of a cracked mirror"></section>`:''}${(p.b||(p.x?[['About',p.x]]:[])).map(b=>`<section class="part" style="${col(p)}"><h2>${b[0]}</h2><div>${b[1]}${b[2]&&!b[4]?`<figure><img src="cut/${b[2]}.webp" alt="${b[3]}" loading="lazy"></figure>`:''}</div>${b[4]?`<img class="full" src="img/${b[2]}.webp" alt="${b[3]}" loading="lazy">`:''}</section>`).join('')}
   ${p.read?'<p class="hint">Slide each spread sideways to read the right-hand page.</p>':''}${p.n?`<div class="more${p.read?' read':p.n.length%2?' odd':''}">${p.n.map((o,k)=>`<button type="button"${p.read&&!['1107','1023'].includes(o)?' class="sp"':''} data-k="${k}"><img src="img/${o}.webp" alt="${p.t}, picture ${k+1} of ${p.n.length}" loading="lazy"></button>`).join('')}</div>`:''}</div>
   <a class="nextup wrap" href="#${q.s}" style="${col(q)}"><p>Next</p><h2>${q.t}</h2>${q.i?pic(q,1):''}</a>`;
   c.className=p.lead?'night':'';c.hidden=false;$('home').hidden=true;document.title=p.t+', Xuanyi Wang';scrollTo({top:0,behavior:'instant'});c.focus({preventScroll:true});
