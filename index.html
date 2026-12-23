@@ -235,7 +235,7 @@ footer div{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-betwe
 const $=i=>document.getElementById(i);
 // s slug, t title, i cut-out in cut/ (or p: full picture in img/), g ground, k text colour, l one line, v layout tweaks, n stills in img/
 const P=[
-{s:'humid-season',o:'25%',lead:1,n:'hnt-sink hnt-class hnt-sofa hnt-stairs hnt-work hnt-home hnt-phone'.split(' '),t:'Humid Season',p:'hnt',d:'In development, 2026',g:'#1c3350',k:'#e9f4fb',
+{s:'humid-season',h:'hnt-mirror',o:'25%',lead:1,n:'hnt-sink hnt-class hnt-sofa hnt-stairs hnt-work hnt-home hnt-phone'.split(' '),t:'Humid Season',p:'hnt',d:'In development, 2026',g:'#1c3350',k:'#e9f4fb',
  l:'A psychological horror game about a mother, a daughter and a home where the walls sweat.',mk:'Unity 6, Blender, 2D illustration',ro:'Solo developer: story, design, art, code',
  b:[['April 2013, southern China','<p>回南天 is the stretch of spring when warm, wet air comes back and everything indoors starts to drip. Walls sweat, mirrors fog, nothing dries.</p><p>Humid Season is a first-person narrative game set in those days, during gaokao season. You are a daughter at home, and home is where something is wrong.</p>','hnt-door','A girl in school uniform crouches by the front door',1],
  ['Mom’s schedule is the rulebook','<p>The horror runs on household rules. There is a timetable for the day, and breaking it has consequences. You can be a good kid. You can also open the door.</p>','hnt-peep','A girl seen through the peephole, looking back',1],
@@ -351,7 +351,7 @@ const route=()=>{
   if(!inCase)back=scrollY;inCase=true;
   const p=P[n],q=P[(n+1)%P.length];
   const f=[['Made with',p.mk],['Date',p.d],['Role',p.ro],['Team',p.tm]].filter(x=>x[1]);
-  c.innerHTML=`<header class="top wrap${p.lead?' lead':p.m?' '+p.m+'s':p.i?'':' p'}" style="${col(p)}"><nav><a href="#all" data-back>Back</a></nav><div><h1>${p.t}</h1><p>${p.l}</p></div>${vis(p)}</header>
+  c.innerHTML=`<header class="top wrap${p.lead?' lead':p.m?' '+p.m+'s':p.i?'':' p'}" style="${col(p)}"><nav><a href="#all" data-back>Back</a></nav><div><h1>${p.t}</h1><p>${p.l}</p></div>${p.h?`<img src="img/${p.h}.webp" alt="Two girls in front of a cracked mirror">`:vis(p)}</header>
   ${p.s==='dusty-memories'?film360():p.s==='keep-maddy-tucked-away'?showFilm():''}<div class="wrap"><dl class="facts">${f.map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('')}</dl>
   ${p.a?`<div class="go">${p.a.map(x=>`<a href="${x[1]}"${x[1][0]==='#'?'':' target="_blank" rel="noopener"'}>${x[0]}</a>`).join('')}</div>`:''}
   ${(p.b||(p.x?[['About',p.x]]:[])).map(b=>`<section class="part" style="${col(p)}"><h2>${b[0]}</h2><div>${b[1]}${b[2]&&!b[4]?`<figure><img src="cut/${b[2]}.webp" alt="${b[3]}" loading="lazy"></figure>`:''}</div>${b[4]?`<img class="full" src="img/${b[2]}.webp" alt="${b[3]}" loading="lazy">`:''}</section>`).join('')}
