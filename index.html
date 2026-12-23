@@ -226,6 +226,9 @@ footer div{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-betwe
 .nextup{display:block;background:var(--g);color:var(--t);text-decoration:none;padding-block:clamp(36px,6vw,80px)}
 .nextup{position:relative;overflow:hidden;font-weight:600}.nextup h2{font-size:clamp(48px,8vw,120px)}.nextup img{position:absolute;right:5vw;bottom:0;height:88%;width:auto;max-width:34%;object-fit:contain;object-position:50% 100%}.nextup h2{position:relative;z-index:1}
 @media(max-width:700px){.nextup h2{max-width:62%}.nextup img{max-width:32%;right:12px}}
+/* ways out at the foot of every project */
+.ends{display:flex;flex-wrap:wrap;gap:12px;background:#17102e;padding-block:30px}.ends a{color:#fff;border:2px solid #fff;border-radius:99px;padding:12px 24px;font-weight:600;text-decoration:none}.ends a:first-child{background:#fff;color:#17102e}.ends a:hover{background:#b9f04a;border-color:#b9f04a;color:#17102e}
+.play{background:#0b0b0b;display:grid;justify-content:center}.play iframe{display:block;border:0;width:min(100vw,1400px,150svh);max-width:100%;aspect-ratio:16/9}
 @media(max-width:800px){.part{grid-template-columns:minmax(0,1fr)}}
 </style>
 <article id="case" tabindex="-1" hidden></article>
@@ -287,7 +290,7 @@ const P=[
 {s:'dusty-memories-comic',n:'1011 1012 1013 1014 1015 1016 1017 1018 1019 1020 1021 1022 1023'.split(' '),read:1,t:'Dusty Memories, the comic',p:'1010',d:'October 2024',g:'#dff56a',k:'#1a1a1a',mk:'Comic',l:'Alica recycles the dust of the dead. She also secretly absorbs it.',x:'<p>Raised in a segregated community of janitors, Alica is responsible for recycling memory dust to maintain social order. In secret she absorbs the memories and lives through forbidden moments.</p>',a:[['Read the comic','https://drive.google.com/file/d/1lnvFNaVhuJOKEi6Tla3dqlv0U1OVznpb/view']]},
 {s:'back-to-the-old-town',o:'66%',n:'411 412 413'.split(' '),t:'Back to the Old Town',p:'4',d:'October 2023',g:'#c6c6ca',k:'#0d5055',mk:'Pulse sensor, LEDs',l:'A Dunhuang-inspired garment that changes colour with the wearer’s heart rate.'},
 {s:'musikaj',q:'21111',o:'0%',n:'2100 21111 211 212 213 214 215'.split(' '),t:'MusikaJ',p:'210',d:'October 2024',g:'#df00a6',k:'#fff',mk:'JavaScript',l:'Make your own music, and keep the memory of hearing it live.',a:[['Open the site','https://lilgreeenn.github.io/MusikaJ/index.html']]},
-{s:'dream',q:'1609',o:'35%',n:'1602 1603 1604 1605 1606 1607 1608 1609 1610 1611 1612 1613 1614 1615'.split(' '),t:'Dream',p:'1601',d:'December 2023',g:'#96705f',k:'#fff',mk:'p5.js, Blender',l:'A small RPG about collecting items, combining them and finding memories by touch.',a:[['Play it','https://editor.p5js.org/wangx078/full/ggxC3KZkW']]},
+{s:'dream',q:'1609',o:'35%',n:'1602 1603 1604 1605 1606 1607 1608 1609 1610 1611 1612 1613 1614 1615'.split(' '),t:'Dream',p:'1601',d:'December 2023',g:'#96705f',k:'#fff',mk:'p5.js, Blender',l:'A small RPG about collecting items, combining them and finding memories by touch.',a:[['Play it full screen','dream/index.html'],['The original p5.js sketch','https://editor.p5js.org/wangx078/sketches/ggxC3KZkW']]},
 {s:'bride',n:'611 612 613 614 615'.split(' '),t:'Bride',p:'610',d:'February 2023',g:'#33200f',k:'#ffe9cf',mk:'Upcycled garments',l:'An upcycled bridal look.'},
 {s:'print-studio',n:'ps1 ps2 ps55 ps4 ps5'.split(' '),t:'Print studio',i:'tote',d:'2025',g:'#ff9330',k:'#17124f',v:'--b:8%',mk:'Screen printing, lithography, relief wood carving',l:'Prints from the studio.'},
 {s:'gululubot',n:'1201 1202 1203'.split(' '),t:'GululuBot',p:'1200',d:'April 2024',g:'#dedfff',k:'#17124f',mk:'JavaScript, AI',l:'Talk to my dog!',a:[['Talk to Gululu','https://lilgreeenn.github.io/gululubot/']]},
@@ -353,11 +356,12 @@ const route=()=>{
   const p=P[n],q=P[(n+1)%P.length];
   const f=[['Made with',p.mk],['Date',p.d],['Role',p.ro],['Team',p.tm]].filter(x=>x[1]);
   c.innerHTML=`<header class="top wrap${p.lead?' lead':p.m?' '+p.m+'s':p.i?'':' p'}" style="${col(p)}"><nav><a href="#all" data-back>Back</a></nav><div><h1>${p.t}</h1><p>${p.l}</p></div>${vis(p)}</header>
-  ${p.s==='dusty-memories'?film360():p.s==='keep-maddy-tucked-away'?showFilm():''}<div class="wrap"><dl class="facts">${f.map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('')}</dl>
+  ${p.s==='dusty-memories'?film360():p.s==='keep-maddy-tucked-away'?showFilm():p.s==='dream'?'<section class="play"><iframe src="dream/index.html" title="Dreams, the game" allow="fullscreen; autoplay" loading="lazy"></iframe></section>':''}<div class="wrap"><dl class="facts">${f.map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('')}</dl>
   ${p.a?`<div class="go">${p.a.map(x=>`<a href="${x[1]}"${x[1][0]==='#'?'':' target="_blank" rel="noopener"'}>${x[0]}</a>`).join('')}</div>`:''}
   ${p.h?`<section class="part" style="${col(p)}"><img class="full" style="margin-top:0" src="img/${p.h}.webp" alt="Two girls in front of a cracked mirror"></section>`:''}${(p.b||(p.x?[['About',p.x]]:[])).map(b=>`<section class="part" style="${col(p)}"><h2>${b[0]}</h2><div>${b[1]}${b[2]&&!b[4]?`<figure><img src="cut/${b[2]}.webp" alt="${b[3]}" loading="lazy"></figure>`:''}</div>${b[4]?`<img class="full" src="img/${b[2]}.webp" alt="${b[3]}" loading="lazy">`:''}</section>`).join('')}
   ${p.read?'<p class="hint">Slide each spread sideways to read the right-hand page.</p>':''}${p.n?`<div class="more${p.read?' read':p.n.length%2?' odd':''}">${p.n.map((o,k)=>`<button type="button"${p.read&&!['1107','1023'].includes(o)?' class="sp"':''} data-k="${k}"><img src="img/${o}.webp" alt="${p.t}, picture ${k+1} of ${p.n.length}" loading="lazy"></button>`).join('')}</div>`:''}</div>
-  <a class="nextup wrap" href="#${q.s}" style="${col(q)}"><p>Next</p><h2>${q.t}</h2>${q.i?pic(q,1):''}</a>`;
+  <a class="nextup wrap" href="#${q.s}" style="${col(q)}"><p>Next</p><h2>${q.t}</h2>${q.i?pic(q,1):''}</a>
+  <nav class="ends wrap" aria-label="Leave this project"><a href="#top">Back to the window</a><a href="#all">All the work</a></nav>`;
   c.className=p.lead?'night':'';c.hidden=false;$('home').hidden=true;document.title=p.t+', Xuanyi Wang';scrollTo({top:0,behavior:'instant'});c.focus({preventScroll:true});
 };
 /* full-screen viewer for galleries */

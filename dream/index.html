@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dreams, a game by Xuanyi Wang</title>
+<meta name="description" content="Collect things in a tree house, combine them, and find the memories inside.">
+<style>
+@font-face{font-family:mouse;src:url(https://assets.editor.p5js.org/64fb80928629f3001907f99c/d8960359-9ce1-4534-b8d1-24fde2ff18ff.otf);font-display:swap}
+@font-face{font-family:Pixel;src:url(pixel.woff2);font-display:swap}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#0b0b0b;color:#fff;overflow:hidden}
+body{display:grid;place-items:center;font-family:mouse,Pixel,monospace;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#stage{position:relative;width:min(100vw,177.78vh);width:min(100vw,177.78dvh);aspect-ratio:16/9;overflow:hidden;background:#111;container-type:inline-size;cursor:url(hand.png) 17 1,pointer}
+#stage *{cursor:inherit}
+.scene{position:absolute;inset:0}.scene>.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+button{font:inherit;color:inherit;border:0;background:none;padding:0}
+.at{position:absolute;left:calc(var(--x)/19.2*1%);top:calc(var(--y)/10.8*1%);width:calc(var(--w)/19.2*1%);height:calc(var(--h)/10.8*1%)}
+.at img{width:100%;height:100%;display:block;object-fit:contain;pointer-events:none}
+button:focus{outline:none}button:focus-visible{outline:.35cqw solid #ffe14d;outline-offset:.2cqw}
+/* small things get a finger-sized target */
+.item::before,.nav::before{content:"";position:absolute;left:50%;top:50%;width:max(100%,9cqw);height:max(100%,9cqw);transform:translate(-50%,-50%)}
+.nav::before{height:100%}
+.item{transition:transform .18s}
+.exit::after{content:"";position:absolute;inset:0;border:.3cqw dashed #ffe9a8;border-radius:1cqw;opacity:0;animation:ring 2.6s .5s both}
+@keyframes ring{20%,70%{opacity:.85}100%{opacity:0}}
+.tag{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#000;padding:.5cqw 1cqw;font-size:1.7cqw;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s;z-index:2}
+button:focus-visible>.tag{opacity:1}
+@media(hover:hover){button:hover>.tag{opacity:1}.item:hover{transform:scale(1.1) rotate(-3deg)}.nav:hover{transform:scale(1.08)}.exit:hover::after{opacity:.85;animation:none}}
+.nav{transition:transform .12s}.nav:active,.item:active{transform:scale(.93)}
+#say{position:absolute;left:3%;right:12%;top:3%;text-align:center;font-size:max(2.1cqw,13px);line-height:1.5;pointer-events:none;z-index:6}
+#say span{background:#000d;padding:.25em .6em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.line{position:absolute;inset:0;display:grid;place-items:center;font-size:max(2.3cqw,15px);text-align:center;padding:0 8%;width:100%}
+.foot{position:absolute;left:0;right:0;bottom:6%;text-align:center;font-size:max(1.5cqw,12px)}
+.box{background:#000;border:.45cqw solid #fff;box-shadow:0 0 0 .3cqw #646464;padding:1.1cqw 2.4cqw 1.3cqw;font-size:max(2.2cqw,14px);line-height:1}
+.box:hover{background:#fff;color:#000}
+#start{position:absolute;left:41.6%;top:43.5%;width:16.2%;height:13.9%;font-size:4.6cqw;padding:0}
+.grey{animation:noise .5s steps(1) infinite;scale:1.12}@keyframes noise{0%{translate:0}20%{translate:2% -3%}40%{translate:-3% 2%}60%{translate:3% 3%}80%{translate:-2% -2%}}
+.title{animation:wob .6s steps(1) infinite}@keyframes wob{50%{transform:rotate(-.5deg) translateY(.4%)}}
+.slot img{padding:12%}.shake{animation:sh .35s}@keyframes sh{25%{transform:translateX(-1.2cqw)}50%{transform:translateX(1.2cqw)}75%{transform:translateX(-.6cqw)}}
+.ready{animation:puls 1s infinite}@keyframes puls{50%{transform:scale(1.08)}}
+#hud{position:absolute;inset:0;pointer-events:none;z-index:5}#hud button{pointer-events:auto}#hud[hidden]{display:none}
+#bag{touch-action:none;background:url(bag.webp) center/100% 100%}#bag img{padding:15%}
+.cnt{position:absolute;right:9%;bottom:7%;color:#222;font-size:max(1.3cqw,9px)}
+.mem{background:#000;border:.2cqw solid #0006;overflow:hidden}.mem img{object-fit:cover}.mem.off{background:#1a1a1a99;border-style:dashed;border-color:#fff6}
+.scene video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ctl{position:absolute;left:1.4%;bottom:2.4%;display:flex;gap:max(.6cqw,6px);z-index:7}
+.ctl button{width:max(3.4cqw,32px);height:max(3.4cqw,32px);background:#000b;border-radius:50%;display:grid;place-items:center}.ctl svg{width:55%;height:55%;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fly{position:absolute;z-index:9;pointer-events:none}.fly img{width:100%;height:100%;object-fit:contain;display:block}
+#turn{display:none;position:fixed;bottom:12vh;left:0;right:0;text-align:center;font-size:16px;color:#bbb}
+@media(orientation:portrait) and (max-width:700px){.top #turn{display:block}}
+@media(prefers-reduced-motion:reduce){.grey,.title,.ready{animation:none}}
+</style></head><body>
+<main id="stage" aria-label="Dreams, a point and click game"></main><p id="turn">Turn your phone sideways for a bigger picture.</p>
+<script>
+const $=id=>document.getElementById(id),st=$('stage'),CDN='https://assets.editor.p5js.org/64fb80928629f3001907f99c/',calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(self===top)document.body.classList.add('top');
+/* ---------- the dream ---------- */
+// x, y are centres and h is the height, in the 1920 x 1080 space of the drawings
+const ITEM={
+ photo:{r:'h1',x:200,y:290,h:150,a:462/612,n:'Photo',say:'A photo. “Amusement park, October 2020.” Who was holding the camera?'},
+ umbrella:{r:'h1',x:1000,y:400,h:330,a:73/627,n:'Umbrella',say:'An umbrella. It remembers rain, and walking home in the dark.'},
+ diary:{r:'h1',x:562,y:566,h:88,a:563/557,n:'Diary',say:'A diary. It is too dark to read.'},
+ duck:{r:'h1',x:160,y:795,h:115,a:702/668,n:'Rubber duck',say:'A rubber duck. Completely dry.'},
+ water:{r:'h2',x:1300,y:690,h:150,a:372/721,n:'Glass of water',say:'A glass of water. It could be rain. It could be deeper than it looks.'},
+ camera:{r:'h2',x:975,y:415,h:72,a:701/613,n:'Camera',say:'A camera with one shot left.'},
+ balloon:{r:'h3',x:170,y:240,h:330,a:446/691,n:'Balloon',say:'A balloon. I got it at the amusement park.'},
+ flashlight:{r:'h3',x:1250,y:930,h:100,a:798/644,n:'Flashlight',say:'A flashlight. It still works.'}};
+const MEM=[
+ {k:'cloud',with:['water','umbrella'],v:'c16f4736-fcdd-467a-b40d-4093f259f228',p:1615,n:'The cloud'},
+ {k:'ferris',with:['photo','camera'],v:'8c55e4eb-a418-4221-8e24-3761ecb87452',p:1610,n:'The ferris wheel'},
+ {k:'pool',with:['water','duck'],v:'1ece8e3f-6f95-47ac-a166-2bf6c513235b',p:1612,n:'The pool'},
+ {k:'light',with:['flashlight','umbrella'],v:'60baa1a3-d6ee-4032-af50-da9b9c2543f7',p:1613,n:'The street light'},
+ {k:'room',with:['flashlight','diary'],v:'5c0e74f5-d687-47cb-bd2d-f27566efa721',p:1611,n:'The room'},
+ {k:'balloon',with:['balloon','photo'],v:'bb1a632a-f5e0-40d6-bb6f-32d176edf039',p:1614,n:'The balloon'}];
+const INTRO=['Where is this?','Why am I here?','My mind is filled with strange voices.','Is this reality or am I in a dream now?'];
+const ROOM={
+ map:{hd:'675b47c4-ec9b-4273-960a-3c6e5a5bc3c8',n:'The tree house',to:[['h1',509,144,790,741,'Go inside'],['mix',1290,585,130,370,'Open the mailbox']],look:[]},
+ h1:{hd:'a41f21b2-b77e-42e8-a690-f34f92acd1a6',n:'Upstairs',to:[['h2',1263,850,268,170,'Climb down']],look:[
+  [1204,185,155,248,'Clock','An old clock that seems to be moving backward.'],
+  [753,114,190,250,'Poster','A movie poster, printed with a strange expression of the little boy.'],
+  [245,285,490,237,'Paintings','Some weird paintings, made up of various shapes and colors interlaced, look like a crazy dream.']]},
+ h2:{hd:'a55ab67d-ed74-4836-b273-01af0fb53519',n:'Downstairs',to:[['h1',370,0,240,539,'Climb up'],['h3',612,130,110,405,'Go outside']],look:[
+  [828,4,397,156,'Picture','A mysterious pair of eyes were watching me.'],
+  [1660,377,260,270,'Television','The screen of the old television set seemed to be coming from another time and space.'],
+  [1053,178,600,460,'Fireplace','There was a faint whispering sound from the fireplace where psychedelic herbs were burning.']]},
+ h3:{hd:'f8b23094-6244-49c7-9eeb-6d3db4bb9ffc',n:'Outside at night',to:[['h2',1085,735,113,165,'Go back in']],look:[
+  [560,200,690,520,'House','Why is it already dark outside, who’s in my room, and where did these lights come from?'],
+  [1071,890,214,120,'Carpet','This carpet looks like a cloud.']]},
+ mix:{hd:'8e4e3d36-68aa-4a72-8f14-67ad6398a2ea',n:'The mailbox',to:[],look:[]}};
+/* ---------- state ---------- */
+let room='',bag=[],at=0,taken=new Set,slots=[null,null],found=new Set,sound=true,told=false,ended=false;
+const B=(cls,x,y,w,h,label,inner='')=>`<button type="button" class="at ${cls}" style="--x:${x};--y:${y};--w:${w};--h:${h}" aria-label="${label}">${inner}</button>`;
+const pic=k=>`<img src="${k}.webp" alt="" draggable="false">`;
+/* ---------- sound ---------- */
+const music=new Audio;music.loop=true;music.volume=.5;music.preload='none';music.src=CDN+'fe8371f9-1dee-4987-8eb6-ee2fff8866d1.mp3';
+const tick=new Audio;tick.preload='none';tick.src=CDN+'7d023fc2-c8d9-4d2a-b7aa-6deb5fcf522c.mp3';
+let started=false,seen=true;
+const tune=()=>{if(started&&sound&&seen&&!document.hidden)music.play().catch(()=>{});else music.pause()};
+const click=()=>{if(!sound||!started)return;tick.currentTime=0;tick.play().catch(()=>{});clearTimeout(click.t);click.t=setTimeout(()=>tick.pause(),300)};
+document.addEventListener('visibilitychange',tune);new IntersectionObserver(e=>{seen=e[0].isIntersecting;tune()}).observe(st);
+/* ---------- drawing a scene: build once, fade in, no redraw loop ---------- */
+st.innerHTML=`<div id="hud" hidden>${B('nav',1735,27,148,147,'Back to the map',pic('menu'))}${B('nav',1784,845,88,103,'Previous thing',pic('left'))}${B('nav',1514,840,237,221,'Bag')}${B('nav',1784,957,88,103,'Next thing',pic('right'))}</div><p id="say" aria-live="polite"></p>
+<div class="ctl"><button type="button" id="snd" aria-label="Sound on"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w" d="M16.500 9a4 4 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/></svg></button><button type="button" id="full" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>`;
+const hud=$('hud'),[bMenu,bPrev,bBag,bNext]=hud.querySelectorAll('button');bBag.id='bag';bBag.classList.remove('nav');
+let now=null;
+function scene(html,name){
+  const s=document.createElement('section');s.className='scene';s.setAttribute('aria-label',name);s.innerHTML=html;const old=now;now=s;st.insertBefore(s,hud);
+  if(old){old.inert=true;s.animate([{opacity:0},{opacity:1}],{duration:calm?0:380,easing:'ease-out'}).finished.finally(()=>old.remove())}
+  return s}
+const sharp={};// swap in the full-size drawing on big screens once it has arrived
+function hd(s,id){if(st.clientWidth*devicePixelRatio<1450||navigator.connection?.saveData)return;const u=CDN+id+'.PNG',i=sharp[id]??=Object.assign(new Image,{src:u});i.decode().then(()=>{const b=s.querySelector('.bg');if(b)b.src=u}).catch(()=>{})}
+let tw=0;
+function type(el,t,done){clearInterval(tw);let i=0;if(calm){el.textContent=t;done?.();return}el.textContent='';tw=setInterval(()=>{el.textContent=t.slice(0,++i);if(i>=t.length){clearInterval(tw);done?.()}},32)}
+let hush=0;
+function say(t){clearTimeout(hush);const p=$('say');if(!t){clearInterval(tw);p.innerHTML='';return}p.innerHTML='<span></span>';type(p.firstChild,t);hush=setTimeout(()=>p.innerHTML='',3200+t.length*65)}
+function drawBag(){at=bag.length?(at+bag.length)%bag.length:0;const k=bag[at];bBag.innerHTML=k?pic(k)+`<span class="cnt">${at+1}/${bag.length}</span>`:'';bBag.setAttribute('aria-label',k?`Bag: ${ITEM[k].n}, ${at+1} of ${bag.length}`:'Bag, empty')}
+/* ---------- scenes ---------- */
+function title(){room='';hud.hidden=true;say('');const s=scene(`<img class="bg" src="cover.webp" alt=""><div class="at title" style="--x:255;--y:117;--w:1289;--h:391">${pic('title')}</div><button type="button" id="start" class="box">Start</button><p style="position:absolute;right:8%;bottom:7.500%;font-size:max(1.9cqw,11px)">by Xuanyi Wang</p>`,'Title');
+  s.querySelector('#start').onclick=()=>{started=true;tune();click();for(const k of['map','h1','h2','h3','mix',...Object.keys(ITEM)])new Image().src=k+'.webp';intro(0)}}
+function intro(n){hud.hidden=true;const s=scene(`<img class="bg grey" src="grey.webp" alt=""><button type="button" class="line"><span></span></button><p class="foot">Click or press Space</p>`,'Intro'),b=s.querySelector('.line'),t=b.firstChild;let full=false;type(t,INTRO[n],()=>full=true);
+  b.onclick=()=>{click();if(!full){clearInterval(tw);t.textContent=INTRO[n];full=true;return}n<3?intro(n+1):go('map')};b.focus({preventScroll:true})}
+function go(r){
+  room=r;say('');hud.hidden=false;const R=ROOM[r];
+  let h=`<img class="bg" src="${r}.webp" alt="${R.n}">`;
+  h+=R.look.map(o=>B('look',...o.slice(0,5))).join('')+R.to.map(o=>B('exit',...o.slice(1,6),`<span class="tag">${o[5]}</span>`)).join('');
+  const here=Object.entries(ITEM).filter(([k,i])=>i.r===r&&!taken.has(k));
+  h+=here.map(([k,i])=>B('item',i.x-i.h*i.a/2,i.y-i.h/2,i.h*i.a,i.h,`Pick up: ${i.n}`,pic(k))).join('');
+  if(r==='mix')h+=B('slot',193,290,521,500,'Left box')+B('slot',1194,295,525,500,'Right box')+B('plus',842,442,226,213,'Combine')+MEM.map((m,i)=>B('mem',415+i*170,905,155,88,'')).join('');
+  const s=scene(h,R.n);hd(s,R.hd);drawBag();
+  s.querySelectorAll('.look').forEach((b,i)=>b.onclick=()=>{click();say(R.look[i][5])});
+  s.querySelectorAll('.exit').forEach((b,i)=>b.onclick=()=>{click();go(R.to[i][0])});
+  s.querySelectorAll('.item').forEach((b,i)=>b.onclick=()=>take(here[i][0],b));
+  if(r==='mix'){mix();if(!bag.length&&!slots[0]&&!slots[1])say('Two boxes. I need to find something to put in them.');else if(!found.size)say('Put two things in the boxes, then press the plus.')}
+  if(r==='map'&&!told){told=true;say('The house is open. The mailbox takes two things at a time.')}
+}
+const box=el=>{const a=el.getBoundingClientRect(),b=st.getBoundingClientRect();return{x:a.left-b.left,y:a.top-b.top,w:a.width,h:a.height}};
+function fly(k,a,b,end){const f=document.createElement('div');f.className='fly';f.innerHTML=pic(k);f.style.cssText=`left:${a.x}px;top:${a.y}px;width:${a.w}px;height:${a.h}px`;st.append(f);const z=Math.min(b.w/a.w,b.h/a.h)*.7;
+  f.animate([{transform:'none'},{transform:`translate(${b.x+b.w/2-a.x-a.w/2}px,${b.y+b.h/2-a.y-a.h/2}px) scale(${z})`}],{duration:calm?0:480,easing:'cubic-bezier(.5,0,.2,1)'}).finished.finally(()=>{f.remove();end()})}
+function take(k,b){if(taken.has(k))return;click();taken.add(k);const a=box(b);b.remove();say(ITEM[k].say);fly(k,a,box(bBag),()=>{bag.unshift(k);at=0;drawBag();if(taken.size===8)setTimeout(()=>say('That is everything. Now the mailbox.'),4500)})}
+/* ---------- combining ---------- */
+function mix(){
+  const s=now,sl=s.querySelectorAll('.slot'),plus=s.querySelector('.plus');
+  sl.forEach((b,i)=>{b.innerHTML=slots[i]?pic(slots[i]):'';b.setAttribute('aria-label',(i?'Right':'Left')+' box: '+(slots[i]?ITEM[slots[i]].n+', take it out':'empty'));b.onclick=()=>{if(slots[i]){click();bag.unshift(slots[i]);slots[i]=null;at=0;drawBag();mix()}}});
+  plus.classList.toggle('ready',!!(slots[0]&&slots[1]));
+  plus.onclick=()=>{click();if(!slots[0]||!slots[1])return say('It needs two things.');
+    const m=MEM.find(m=>m.with.includes(slots[0])&&m.with.includes(slots[1]));
+    if(!m){sl.forEach(b=>{b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake')});return say('Nothing. These two do not remember each other.')}
+    found.add(m.k);bag.unshift(...slots);slots=[null,null];at=0;remember(m)};
+  s.querySelectorAll('.mem').forEach((b,i)=>{const m=MEM[i],on=found.has(m.k);b.classList.toggle('off',!on);b.innerHTML=on?`<img src="../img/${m.p}.webp" alt="">`:'';b.setAttribute('aria-label',on?'See again: '+m.n:'A memory not found yet');b.disabled=!on;b.onclick=()=>{click();remember(m)}});
+}
+function put(k,i){if(slots[i]){bag.push(slots[i])}slots[i]=k;bag.splice(bag.indexOf(k),1);drawBag();mix();click()}
+function remember(m){hud.hidden=true;room='memory';say('');
+  const s=scene(`<video src="${CDN+m.v}.mp4" poster="../img/${m.p}.webp" autoplay loop muted playsinline aria-label="${m.n}"></video><p class="foot" style="right:3%;left:auto;bottom:4%;display:flex;gap:1.500cqw;align-items:center"><span style="background:#000c;padding:.3em .6em">${m.n}, ${found.size} of 6</span><button type="button" class="box">Wake up</button></p>`,m.n);
+  const b=s.querySelector('button');b.onclick=()=>{click();if(found.size===6&&!ended){ended=true;end()}else go('mix')};b.focus({preventScroll:true});s.querySelector('video').play().catch(()=>{})}
+function end(){hud.hidden=true;const s=scene(`<img class="bg grey" src="grey.webp" alt=""><p class="line"><span></span></p><p class="foot" style="bottom:20%"><button type="button" class="box">Stay in the dream</button> &nbsp; <button type="button" class="box">Start again</button></p>`,'The end');type(s.querySelector('.line span'),INTRO[3]);
+  const[a,b]=s.querySelectorAll('button');a.onclick=()=>{click();go('map')};b.onclick=()=>{click();bag=[];slots=[null,null];taken.clear();found.clear();told=ended=false;at=0;title()}}
+/* ---------- bag: arrows turn it, a tap or a drag puts the thing in a box ---------- */
+bMenu.onclick=()=>{click();room==='map'?title():go('map')};
+const turn=d=>{click();if(bag.length){at+=d;drawBag();bBag.querySelector('img').animate([{transform:`translateX(${d*30}%)`,opacity:0},{transform:'none',opacity:1}],{duration:calm?0:160})}};
+bPrev.onclick=()=>turn(-1);bNext.onclick=()=>turn(1);
+const tap=()=>{const k=bag[at];if(!k)return say('Nothing in the bag yet.');if(room==='mix'){const i=slots[0]?1:0;const a=box(bBag),t=box(now.querySelectorAll('.slot')[i]);bBag.innerHTML='';fly(k,a,t,()=>{if(room==='mix')put(k,i);else drawBag()})}else{click();say(ITEM[k].say)}};
+let drag=null;
+bBag.addEventListener('pointerdown',e=>{if(e.button)return;drag={k:bag[at],x:e.clientX,y:e.clientY,f:null};bBag.setPointerCapture(e.pointerId)});
+bBag.addEventListener('pointermove',e=>{if(!drag?.k||room!=='mix')return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!drag.f){if(Math.hypot(dx,dy)<8)return;const a=box(bBag);drag.f=document.createElement('div');drag.f.className='fly';drag.f.innerHTML=pic(drag.k);drag.f.style.cssText=`left:${a.x}px;top:${a.y}px;width:${a.w}px;height:${a.h}px`;st.append(drag.f);bBag.querySelector('img').style.opacity=.2}
+  drag.f.style.transform=`translate(${dx}px,${dy}px)`});
+const drop=e=>{const d=drag;drag=null;if(!d)return;if(!d.f){if(e.type==='pointerup')tap();return}d.f.remove();drawBag();if(e.type!=='pointerup')return;const hit=[...now.querySelectorAll('.slot')].findIndex(b=>{const r=b.getBoundingClientRect();return e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top&&e.clientY<r.bottom});if(hit>=0)put(d.k,hit)};
+bBag.addEventListener('pointerup',drop);bBag.addEventListener('pointercancel',drop);bBag.addEventListener('click',e=>{if(!e.detail)tap()});
+/* ---------- controls ---------- */
+$('snd').onclick=()=>{sound=!sound;tune();$('snd').setAttribute('aria-label',sound?'Sound on':'Sound off');$('snd').querySelector('.w').setAttribute('d',sound?'M16.500 9a4 4 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11':'M17 9l5 6M22 9l-5 6')};
+const root=document.documentElement;
+if(self===top&&!root.requestFullscreen)$('full').remove();else $('full').onclick=async()=>{if(document.fullscreenElement)return document.exitFullscreen();if(!root.requestFullscreen)return void(top.location.href=location.href.split('#')[0]);try{await root.requestFullscreen();await screen.orientation?.lock?.('landscape')}catch{}};
+addEventListener('keydown',e=>{if(e.key==='ArrowLeft'&&!hud.hidden){e.preventDefault();turn(-1)}if(e.key==='ArrowRight'&&!hud.hidden){e.preventDefault();turn(1)}});
+title();
+</script></body></html>
