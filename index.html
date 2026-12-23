@@ -466,7 +466,7 @@ const mk=()=>document.createElement('canvas');
 const frost=mk(),name=mk(),wipe=mk();
 const scenes=[['sleeping','sleeping-beauty'],['sky','running-life'],['high','high'],['shadow','shadow-ball'],['dusty','dusty-memories'],['1','living-in-internet-world']];
 let W=0,H=0,D=1,at=0,drips=[],last=null,live=false,busy=false,fade=0,timer=0,trail=0;
-const Q=.5; // wipe marks live on a half-size layer, which also softens their edge
+let dirty=[];const mark=(x0,y0,x1,y1)=>{x0=Math.max(0,Math.floor(x0));y0=Math.max(0,Math.floor(y0));x1=Math.min(W,Math.ceil(x1));y1=Math.min(H,Math.ceil(y1));if(x1>x0&&y1>y0)dirty.push([x0,y0,x1-x0,y1-y0])};
 const rnd=(a,b)=>a+Math.random()*(b-a);
 const fit=(c)=>{c.width=W;c.height=H};
 function makeFrost(){
@@ -476,10 +476,10 @@ function makeFrost(){
   const k=Math.max(s.width/art.naturalWidth,s.height/art.naturalHeight),w=art.naturalWidth*k,h=art.naturalHeight*k;
   x.imageSmoothingQuality='high';x.drawImage(art,(s.width-w)/2,(s.height-h)/2,w,h);
   f.imageSmoothingEnabled=true;f.imageSmoothingQuality='high';f.drawImage(s,0,0,W,H);
-  const g=f.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(232,236,247,.86)');g.addColorStop(.55,'rgba(226,231,244,.82)');g.addColorStop(1,'rgba(238,241,250,.9)');
+  const g=f.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(232,236,247,.62)');g.addColorStop(.55,'rgba(228,232,246,.54)');g.addColorStop(1,'rgba(236,239,250,.64)');
   f.fillStyle=g;f.fillRect(0,0,W,H);
   // uneven steam: two sizes of soft cloud
-  for(const[n,hi,lo]of[[7,.5,.22],[19,.3,.12]]){const m=mk();m.width=n;m.height=Math.max(4,Math.round(n*H/W));const z=m.getContext('2d');
+  for(const[n,hi,lo]of[[7,.34,.12],[19,.2,.07]]){const m=mk();m.width=n;m.height=Math.max(4,Math.round(n*H/W));const z=m.getContext('2d');
     for(let i=0;i<m.width;i++)for(let j=0;j<m.height;j++){const v=Math.random();z.fillStyle=v>.5?`rgba(255,255,255,${(v-.5)*2*hi})`:`rgba(92,98,150,${(.5-v)*2*lo})`;z.fillRect(i,j,1,1)}
     const e=mk();e.width=n*5;e.height=m.height*5;const y=e.getContext('2d');y.imageSmoothingQuality='high';y.filter='blur(3px)';y.drawImage(m,0,0,e.width,e.height);f.drawImage(e,-W*.04,-H*.04,W*1.08,H*1.08)}
   // fine condensation
@@ -502,9 +502,9 @@ function makeName(){
   const y0=H*(W>H?.42:.36);
   [['Xuanyi',pad,y0],['Wang',pad+(W>H?s*.72:0),y0+s*.88]].forEach(([t,x,y])=>{n.fillText(t,x,y);n.strokeText(t,x,y)});
   drips=[];
-  const d=n.getImageData(0,0,W,H).data;
+  const Z=4,sm=mk();sm.width=Math.ceil(W/Z);sm.height=Math.ceil(H/Z);const sx=sm.getContext('2d',{willReadFrequently:true});sx.drawImage(name,0,0,sm.width,sm.height);const d=sx.getImageData(0,0,sm.width,sm.height).data;
   for(let i=0;i<900&&drips.length<(W>H?13:8);i++){const x=Math.round(rnd(pad,Math.min(W-2,pad+s*3.9)));
-    for(let y=H-1;y>H*.1;y-=3)if(d[(y*W+x)*4+3]>200){if(drips.every(q=>Math.abs(q.x-x)>s*.14))drips.push(drop(x,y-4*D,rnd(.05,.22)*H));break}}
+    for(let y=H-1;y>H*.1;y-=3)if(d[((y/Z|0)*sm.width+(x/Z|0))*4+3]>200){if(drips.every(q=>Math.abs(q.x-x)>s*.14))drips.push(drop(x,y-4*D,rnd(.05,.22)*H));break}}
 }
 const drop=(x,y,len)=>({x,o:x,s:y,y,to:Math.max(y,Math.min(H*rnd(W>H?.68:.6,W>H?.82:.72),y+len)),r:rnd(1.6,3.1)*D,v:rnd(.35,1.1)*D,w:Math.random()*400|0});
 function rub(c,x0,y0,x1,y1,r){c.globalCompositeOperation='source-over';c.strokeStyle='#fff';c.lineCap='round';c.lineWidth=r;c.beginPath();c.moveTo(x0,y0);c.lineTo(x1+.01,y1);c.stroke()}
@@ -512,43 +512,55 @@ const swipe=(a,b,c,r,on=wipe)=>{const g=on.getContext('2d');g.globalCompositeOpe
   {g.strokeStyle='#fff';g.lineWidth=r;g.beginPath();g.moveTo((a[0]+b[0])/2,(a[1]+b[1])/2);g.quadraticCurveTo(b[0],b[1],(b[0]+c[0])/2,(b[1]+c[1])/2);g.stroke()}};
 const STAY=45000,FADE=300; // a wiped mark stays 45 s, then mists over slowly
 function flow(q){const n=(q.f?wipe:name).getContext('2d');if(q.w>0){q.w--;return true}if(q.y>=q.to)return false;
-  const y=Math.min(q.to,q.y+q.v*rnd(.4,1.6)),x=q.o+Math.sin(y*.035/D+q.o)*1.3*D;rub(n,q.x,q.y,x,y,q.r*1.5);q.x=x;q.y=y;return true}
-function paint(){
-  ctx.globalCompositeOperation='source-over';ctx.clearRect(0,0,W,H);ctx.drawImage(frost,0,0);
+  const y=Math.min(q.to,q.y+q.v*rnd(.4,1.6)),x=q.o+Math.sin(y*.035/D+q.o)*1.3*D;rub(n,q.x,q.y,x,y,q.r*1.5);mark(Math.min(x,q.x)-q.r*3-4*D,q.y-q.r*9-4*D,Math.max(x,q.x)+q.r*3+4*D,y+q.r*3+6*D);q.x=x;q.y=y;return true}
+const tear=(q,g)=>{const w=q.r*g,y=q.y;ctx.beginPath();ctx.moveTo(q.x,y-w*3.4);ctx.bezierCurveTo(q.x+w*.35,y-w*1.7,q.x+w,y-w,q.x+w,y);ctx.arc(q.x,y,w,0,Math.PI);ctx.bezierCurveTo(q.x-w,y-w,q.x-w*.35,y-w*1.7,q.x,y-w*3.4);ctx.fill()};
+// redraw one patch of the window
+function patch(x,y,w,h){
+  const put=(c,o)=>{const t=Math.max(y,o),k=y+h-t;if(k>0)ctx.drawImage(c,x,t-o,w,k,x,t,w,k)};
+  ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();
+  ctx.clearRect(x,y,w,h);put(frost,0);
   // the water a finger pushes aside gathers as a bright lip under each stroke
-  ctx.globalCompositeOperation='source-atop';ctx.globalAlpha=.6;ctx.drawImage(name,0,2.6*D);ctx.drawImage(wipe,0,3.4*D,W,H);ctx.globalAlpha=1;
-  ctx.globalCompositeOperation='destination-out';ctx.drawImage(name,0,0);ctx.drawImage(wipe,0,0,W,H);
-  const tips=drips.filter(q=>q.w<=0&&q.y>q.s+q.r*5);
-  const tear=(q,g)=>{const w=q.r*g,y=q.y;ctx.beginPath();ctx.moveTo(q.x,y-w*3.4);ctx.bezierCurveTo(q.x+w*.35,y-w*1.7,q.x+w,y-w,q.x+w,y);ctx.arc(q.x,y,w,0,Math.PI);ctx.bezierCurveTo(q.x-w,y-w,q.x-w*.35,y-w*1.7,q.x,y-w*3.4);ctx.fill()};
+  ctx.globalCompositeOperation='source-atop';ctx.globalAlpha=.6;put(name,Math.round(2.6*D));put(wipe,Math.round(3*D));ctx.globalAlpha=1;
+  ctx.globalCompositeOperation='destination-out';put(name,0);put(wipe,0);
+  const tips=drips.filter(q=>q.w<=0&&q.y>q.s+q.r*5&&q.x+q.r*3>x&&q.x-q.r*3<x+w&&q.y+q.r*3>y&&q.y-q.r*9<y+h);
   ctx.globalCompositeOperation='source-atop';ctx.fillStyle='rgba(40,34,110,.16)';for(const q of tips)tear(q,2.15);
   ctx.globalCompositeOperation='destination-out';ctx.fillStyle='#000';for(const q of tips)tear(q,1.65);
   // cleared glass sits a little darker, so the writing always reads
-  ctx.globalCompositeOperation='destination-over';ctx.fillStyle='rgba(23,16,92,.26)';ctx.fillRect(0,0,W,H);
+  ctx.globalCompositeOperation='destination-over';ctx.fillStyle='rgba(23,16,92,.26)';ctx.fillRect(x,y,w,h);
+  ctx.restore();
 }
+const paint=()=>{dirty=[];patch(0,0,W,H)};
+const mend=()=>{const d=dirty;dirty=[];for(const q of d)patch(...q)};
 function frame(){
   let moving=false;for(const q of drips)moving=flow(q)||moving;
-  if(fade>0){fade--;if(fade%6===0){const c=wipe.getContext('2d');c.globalCompositeOperation='destination-out';c.fillStyle='rgba(0,0,0,.07)';c.fillRect(0,0,W,H);if(!fade){c.clearRect(0,0,W,H);drips=drips.filter(q=>!q.f)}}}
-  paint();
+  if(fade>0){fade--;if(fade%6===0){const c=wipe.getContext('2d');c.globalCompositeOperation='destination-out';c.fillStyle='rgba(0,0,0,.07)';c.fillRect(0,0,W,H);if(!fade){c.clearRect(0,0,W,H);drips=drips.filter(q=>!q.f)}paint()}}
+  mend();
   if(live&&(moving||fade>0))requestAnimationFrame(frame);else busy=false;
 }
 const wake=()=>{if(!busy&&live){busy=true;requestAnimationFrame(frame)}};
 function build(){
   const b=cv.getBoundingClientRect();if(!b.width||!art.naturalWidth)return;
   D=Math.min(devicePixelRatio||1,1.5);W=cv.width=Math.round(b.width*D);H=cv.height=Math.round(b.height*D);
-  wipe.width=W*Q;wipe.height=H*Q;wipe.getContext('2d').scale(Q,Q);clearTimeout(timer);fade=0;makeFrost();makeName();
+  fit(wipe);dirty=[];clearTimeout(timer);fade=0;makeFrost();makeName();
   if(calm){for(const q of drips){q.w=0;while(flow(q));}}
   paint();wake();
 }
 let prev=null;
 const touchGlass=(x,y,r)=>{
-  if(last&&Math.hypot(x-last[0],y-last[1])<W*.4){swipe(prev||last,last,[x,y],r);
+  if(last&&Math.hypot(x-last[0],y-last[1])<W*.4){const p=prev||last,m=r/2+7*D;swipe(p,last,[x,y],r);mark(Math.min(p[0],last[0],x)-m,Math.min(p[1],last[1],y)-m,Math.max(p[0],last[0],x)+m,Math.max(p[1],last[1],y)+m);
     trail-=Math.hypot(x-last[0],y-last[1]);
     if(trail<0&&!calm){trail=rnd(30,120)*D;if(drips.length<110&&y<H*.9){const q=drop(x+rnd(-r,r)*.3,y+r*.36,rnd(.05,.34)*H);q.f=1;q.to=Math.min(H*.96,q.s+rnd(.05,.32)*H);q.w=rnd(4,70)|0;q.v=rnd(.7,2.2)*D;q.r=rnd(1.5,3.4)*D;drips.push(q)}}
-    fade=0;clearTimeout(timer);timer=setTimeout(()=>{fade=FADE;wake()},STAY);if(calm)paint();else wake()}
+    fade=0;clearTimeout(timer);timer=setTimeout(()=>{fade=FADE;wake()},STAY);if(calm)mend();else wake()}
   prev=last;last=[x,y]};
-cv.addEventListener('pointermove',e=>{if(!W)return;const b=cv.getBoundingClientRect();
-  for(const p of e.getCoalescedEvents?.().length?e.getCoalescedEvents():[e])touchGlass((p.clientX-b.left)*D,(p.clientY-b.top)*D,(e.pointerType==='touch'?46:70)*D)});
+const at0=e=>{const b=cv.getBoundingClientRect(),r=(e.pointerType==='touch'?46:70)*D;return[(e.clientX-b.left)*D,(e.clientY-b.top)*D,r]};
+cv.addEventListener('pointermove',e=>{if(!W)return;const l=e.getCoalescedEvents?.();for(const p of l?.length?l:[e])touchGlass(...at0(p))});
+// a finger leaves its print the moment it lands
+cv.addEventListener('pointerdown',e=>{if(!W||e.pointerType==='mouse')return;last=prev=null;const[x,y,r]=at0(e);touchGlass(x,y,r);touchGlass(x+.5,y,r)});
 for(const t of['pointerleave','pointerup','pointercancel'])cv.addEventListener(t,()=>last=prev=null);
+// writing or scrolling: a straight up-down flick scrolls, anything else (or a short press first) writes
+let f0=null,writing=null;
+cv.addEventListener('touchstart',e=>{const t=e.touches[0];writing=e.touches.length>1?false:null;f0=[t.clientX,t.clientY,e.timeStamp]},{passive:true});
+cv.addEventListener('touchmove',e=>{if(writing===null){const t=e.touches[0],x=Math.abs(t.clientX-f0[0]),y=Math.abs(t.clientY-f0[1]);writing=x*1.8>y||e.timeStamp-f0[2]>220}if(writing&&e.cancelable)e.preventDefault()},{passive:false});
 $('next').onclick=()=>{at=(at+1)%scenes.length;const p=P.find(p=>p.s===scenes[at][1]);
   art.onload=build;art.src=`img/${scenes[at][0]}.webp`;$('which').href='#'+p.s;$('which').textContent='Behind the glass: '+p.t};
 let lw=0,lh=0;
