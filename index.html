@@ -465,7 +465,8 @@ const cv=$('fog'),ctx=cv.getContext('2d'),art=$('behind'),calm=matchMedia('(pref
 const mk=()=>document.createElement('canvas');
 const frost=mk(),name=mk(),wipe=mk();
 const scenes=[['sleeping','sleeping-beauty'],['sky','running-life'],['high','high'],['shadow','shadow-ball'],['dusty','dusty-memories'],['1','living-in-internet-world']];
-let W=0,H=0,D=1,at=0,drips=[],last=null,live=false,busy=false,idle=0,tick=0;
+let W=0,H=0,D=1,at=0,drips=[],last=null,live=false,busy=false,fade=0,timer=0,trail=0;
+const Q=.5; // wipe marks live on a half-size layer, which also softens their edge
 const rnd=(a,b)=>a+Math.random()*(b-a);
 const fit=(c)=>{c.width=W;c.height=H};
 function makeFrost(){
@@ -475,18 +476,29 @@ function makeFrost(){
   const k=Math.max(s.width/art.naturalWidth,s.height/art.naturalHeight),w=art.naturalWidth*k,h=art.naturalHeight*k;
   x.imageSmoothingQuality='high';x.drawImage(art,(s.width-w)/2,(s.height-h)/2,w,h);
   f.imageSmoothingEnabled=true;f.imageSmoothingQuality='high';f.drawImage(s,0,0,W,H);
-  const g=f.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(236,237,250,.84)');g.addColorStop(.6,'rgba(226,229,248,.76)');g.addColorStop(1,'rgba(238,239,251,.88)');
+  const g=f.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(232,236,247,.86)');g.addColorStop(.55,'rgba(226,231,244,.82)');g.addColorStop(1,'rgba(238,241,250,.9)');
   f.fillStyle=g;f.fillRect(0,0,W,H);
-  for(let i=0;i<W*H/(900*D*D);i++){const r=rnd(.5,1.9)*D,a=rnd(0,W),b=rnd(0,H);
-    f.fillStyle='rgba(60,56,140,.13)';f.beginPath();f.arc(a,b+r*.35,r,0,7);f.fill();
-    f.fillStyle='rgba(255,255,255,.6)';f.beginPath();f.arc(a-r*.2,b-r*.25,r*.62,0,7);f.fill()}
+  // uneven steam: two sizes of soft cloud
+  for(const[n,hi,lo]of[[7,.5,.22],[19,.3,.12]]){const m=mk();m.width=n;m.height=Math.max(4,Math.round(n*H/W));const z=m.getContext('2d');
+    for(let i=0;i<m.width;i++)for(let j=0;j<m.height;j++){const v=Math.random();z.fillStyle=v>.5?`rgba(255,255,255,${(v-.5)*2*hi})`:`rgba(92,98,150,${(.5-v)*2*lo})`;z.fillRect(i,j,1,1)}
+    const e=mk();e.width=n*5;e.height=m.height*5;const y=e.getContext('2d');y.imageSmoothingQuality='high';y.filter='blur(3px)';y.drawImage(m,0,0,e.width,e.height);f.drawImage(e,-W*.04,-H*.04,W*1.08,H*1.08)}
+  // fine condensation
+  for(let i=0;i<W*H/(230*D*D);i++){const r=(.45+Math.random()**5*1.7)*D,a=rnd(0,W),b=rnd(0,H);
+    f.fillStyle='rgba(58,60,120,.15)';f.beginPath();f.arc(a,b-r*.2,r,0,7);f.fill();
+    f.fillStyle='rgba(255,255,255,.55)';f.beginPath();f.arc(a,b+r*.25,r*.7,0,7);f.fill()}
+  // beads that bend the picture upside down, as water does
+  const t=mk();t.width=t.height=48;const u=t.getContext('2d');u.translate(48,48);u.scale(-1,-1);u.drawImage(art,0,0,48,48);
+  for(let i=0;i<W*H/(7000*D*D);i++){const r=(1.8+Math.random()**3*5)*D,a=rnd(0,W),b=rnd(0,H),q=rnd(1.02,1.3);
+    f.save();f.translate(a,b);f.beginPath();f.ellipse(0,0,r,r*q,rnd(-.2,.2),0,7);f.clip();f.globalAlpha=.34;f.drawImage(t,-r*1.1,-r*q*1.1,r*2.2,r*q*2.2);f.globalAlpha=1;
+    const l=f.createLinearGradient(0,-r*q,0,r*q);l.addColorStop(0,'rgba(52,50,112,.34)');l.addColorStop(.45,'rgba(255,255,255,.12)');l.addColorStop(1,'rgba(255,255,255,.85)');f.fillStyle=l;f.fillRect(-r,-r*q,r*2,r*q*2);
+    f.fillStyle='rgba(255,255,255,.95)';f.beginPath();f.arc(-r*.32,-r*q*.42,r*.17,0,7);f.fill();f.restore()}
 }
 function makeName(){
   fit(name);const n=name.getContext('2d');
   const F=s=>`800 ${s}px "Shantell Sans","Marker Felt","Comic Sans MS",cursive`;
   n.font=F(100);const w=Math.max(n.measureText('Xuanyi').width,n.measureText('Wang').width);
   const pad=Math.max(W*.05,20*D),s=Math.min((W-pad*2)/w*96,H*.325);
-  n.font=F(s);n.lineJoin=n.lineCap='round';n.lineWidth=s*.035;n.fillStyle=n.strokeStyle='#000';
+  n.font=F(s);n.lineJoin=n.lineCap='round';n.lineWidth=s*.035;n.fillStyle=n.strokeStyle='#fff';
   const y0=H*(W>H?.42:.36);
   [['Xuanyi',pad,y0],['Wang',pad+(W>H?s*.72:0),y0+s*.88]].forEach(([t,x,y])=>{n.fillText(t,x,y);n.strokeText(t,x,y)});
   drips=[];
@@ -495,15 +507,17 @@ function makeName(){
     for(let y=H-1;y>H*.1;y-=3)if(d[(y*W+x)*4+3]>200){if(drips.every(q=>Math.abs(q.x-x)>s*.14))drips.push(drop(x,y-4*D,rnd(.05,.22)*H));break}}
 }
 const drop=(x,y,len)=>({x,o:x,s:y,y,to:Math.max(y,Math.min(H*rnd(W>H?.68:.6,W>H?.82:.72),y+len)),r:rnd(1.6,3.1)*D,v:rnd(.35,1.1)*D,w:Math.random()*400|0});
-function rub(c,x0,y0,x1,y1,r){c.globalCompositeOperation='source-over';c.strokeStyle='#000';c.lineCap='round';c.lineWidth=r;c.beginPath();c.moveTo(x0,y0);c.lineTo(x1+.01,y1);c.stroke()}
+function rub(c,x0,y0,x1,y1,r){c.globalCompositeOperation='source-over';c.strokeStyle='#fff';c.lineCap='round';c.lineWidth=r;c.beginPath();c.moveTo(x0,y0);c.lineTo(x1+.01,y1);c.stroke()}
 const swipe=(a,b,c,r,on=wipe)=>{const g=on.getContext('2d');g.globalCompositeOperation='source-over';g.lineCap=g.lineJoin='round';
-  {g.strokeStyle='#000';g.lineWidth=r;g.beginPath();g.moveTo((a[0]+b[0])/2,(a[1]+b[1])/2);g.quadraticCurveTo(b[0],b[1],(b[0]+c[0])/2,(b[1]+c[1])/2);g.stroke()}};
-const HOLD=420,FADE=150;
-function flow(q){const n=name.getContext('2d');if(q.w>0){q.w--;return true}if(q.y>=q.to)return false;
+  {g.strokeStyle='#fff';g.lineWidth=r;g.beginPath();g.moveTo((a[0]+b[0])/2,(a[1]+b[1])/2);g.quadraticCurveTo(b[0],b[1],(b[0]+c[0])/2,(b[1]+c[1])/2);g.stroke()}};
+const STAY=45000,FADE=300; // a wiped mark stays 45 s, then mists over slowly
+function flow(q){const n=(q.f?wipe:name).getContext('2d');if(q.w>0){q.w--;return true}if(q.y>=q.to)return false;
   const y=Math.min(q.to,q.y+q.v*rnd(.4,1.6)),x=q.o+Math.sin(y*.035/D+q.o)*1.3*D;rub(n,q.x,q.y,x,y,q.r*1.5);q.x=x;q.y=y;return true}
 function paint(){
   ctx.globalCompositeOperation='source-over';ctx.clearRect(0,0,W,H);ctx.drawImage(frost,0,0);
-  ctx.globalCompositeOperation='destination-out';ctx.drawImage(name,0,0);ctx.drawImage(wipe,0,0);
+  // the water a finger pushes aside gathers as a bright lip under each stroke
+  ctx.globalCompositeOperation='source-atop';ctx.globalAlpha=.6;ctx.drawImage(name,0,2.6*D);ctx.drawImage(wipe,0,3.4*D,W,H);ctx.globalAlpha=1;
+  ctx.globalCompositeOperation='destination-out';ctx.drawImage(name,0,0);ctx.drawImage(wipe,0,0,W,H);
   const tips=drips.filter(q=>q.w<=0&&q.y>q.s+q.r*5);
   const tear=(q,g)=>{const w=q.r*g,y=q.y;ctx.beginPath();ctx.moveTo(q.x,y-w*3.4);ctx.bezierCurveTo(q.x+w*.35,y-w*1.7,q.x+w,y-w,q.x+w,y);ctx.arc(q.x,y,w,0,Math.PI);ctx.bezierCurveTo(q.x-w,y-w,q.x-w*.35,y-w*1.7,q.x,y-w*3.4);ctx.fill()};
   ctx.globalCompositeOperation='source-atop';ctx.fillStyle='rgba(40,34,110,.16)';for(const q of tips)tear(q,2.15);
@@ -512,29 +526,31 @@ function paint(){
   ctx.globalCompositeOperation='destination-over';ctx.fillStyle='rgba(23,16,92,.26)';ctx.fillRect(0,0,W,H);
 }
 function frame(){
-  tick++;let moving=false;for(const q of drips)moving=flow(q)||moving;
-  if(idle>0){idle--;if(idle<FADE&&idle%3===0){const c=wipe.getContext('2d');c.globalCompositeOperation='destination-out';c.fillStyle='rgba(0,0,0,.075)';c.fillRect(0,0,W,H);if(!idle)c.clearRect(0,0,W,H)}}
+  let moving=false;for(const q of drips)moving=flow(q)||moving;
+  if(fade>0){fade--;if(fade%6===0){const c=wipe.getContext('2d');c.globalCompositeOperation='destination-out';c.fillStyle='rgba(0,0,0,.07)';c.fillRect(0,0,W,H);if(!fade){c.clearRect(0,0,W,H);drips=drips.filter(q=>!q.f)}}}
   paint();
-  if(live&&(moving||idle>0))requestAnimationFrame(frame);else busy=false;
+  if(live&&(moving||fade>0))requestAnimationFrame(frame);else busy=false;
 }
 const wake=()=>{if(!busy&&live){busy=true;requestAnimationFrame(frame)}};
 function build(){
   const b=cv.getBoundingClientRect();if(!b.width||!art.naturalWidth)return;
   D=Math.min(devicePixelRatio||1,1.5);W=cv.width=Math.round(b.width*D);H=cv.height=Math.round(b.height*D);
-  fit(wipe);makeFrost();makeName();
+  wipe.width=W*Q;wipe.height=H*Q;wipe.getContext('2d').scale(Q,Q);clearTimeout(timer);fade=0;makeFrost();makeName();
   if(calm){for(const q of drips){q.w=0;while(flow(q));}}
   paint();wake();
 }
 let prev=null;
 const touchGlass=(x,y,r)=>{
   if(last&&Math.hypot(x-last[0],y-last[1])<W*.4){swipe(prev||last,last,[x,y],r);
-    if(Math.random()<.03&&drips.length<30)drips.push(drop(x+rnd(-r,r)*.3,y+r*.4,rnd(.06,.26)*H));idle=HOLD;if(calm)paint();else wake()}
+    trail-=Math.hypot(x-last[0],y-last[1]);
+    if(trail<0&&!calm){trail=rnd(30,120)*D;if(drips.length<110&&y<H*.9){const q=drop(x+rnd(-r,r)*.3,y+r*.36,rnd(.05,.34)*H);q.f=1;q.to=Math.min(H*.96,q.s+rnd(.05,.32)*H);q.w=rnd(4,70)|0;q.v=rnd(.7,2.2)*D;q.r=rnd(1.5,3.4)*D;drips.push(q)}}
+    fade=0;clearTimeout(timer);timer=setTimeout(()=>{fade=FADE;wake()},STAY);if(calm)paint();else wake()}
   prev=last;last=[x,y]};
 cv.addEventListener('pointermove',e=>{if(!W)return;const b=cv.getBoundingClientRect();
-  for(const p of e.getCoalescedEvents?.().length?e.getCoalescedEvents():[e])touchGlass((p.clientX-b.left)*D,(p.clientY-b.top)*D,(e.pointerType==='touch'?52:84)*D)});
+  for(const p of e.getCoalescedEvents?.().length?e.getCoalescedEvents():[e])touchGlass((p.clientX-b.left)*D,(p.clientY-b.top)*D,(e.pointerType==='touch'?46:70)*D)});
 for(const t of['pointerleave','pointerup','pointercancel'])cv.addEventListener(t,()=>last=prev=null);
 $('next').onclick=()=>{at=(at+1)%scenes.length;const p=P.find(p=>p.s===scenes[at][1]);
-  art.onload=()=>{idle=0;build()};art.src=`img/${scenes[at][0]}.webp`;$('which').href='#'+p.s;$('which').textContent='Behind the glass: '+p.t};
+  art.onload=build;art.src=`img/${scenes[at][0]}.webp`;$('which').href='#'+p.s;$('which').textContent='Behind the glass: '+p.t};
 let lw=0,lh=0;
 const ro=new ResizeObserver(()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||(w===lw&&Math.abs(h-lh)<90))return;lw=w;lh=h;build()});
 const io=new IntersectionObserver(x=>{live=x[0].isIntersecting;if(live)wake()});
